@@ -129,3 +129,30 @@ Spec: `docs/task3-brief.md`.
   circular import.
 - The model may add fields such as `severity`; `Finding` ignores them and the card copies severity from the record
   (test).
+
+---
+
+## Step 5 – Demo script, live tests and README (2026-11-29)
+
+**Prompt**
+> (same session) Add what the demo needs (proposal 4.3, step 3: Neo4j subgraph, generated report, CVE check), live
+> tests for real Neo4j and Ollama, and the Task 3 section of the README for Task 4.
+
+**Files**
+- `scripts/demo_task3.py` – prints the cards, the guardrail log and a Cypher query for Neo4j Browser.
+  `--guardrail-demo` replaces the first answer with a clearly labelled simulated hallucination, so the audience sees
+  the check reject it even when the model behaves.
+- `tests/integration/test_graph_live.py` – real Cypher round trip on Neo4j and one real Log4Shell report (marked
+  `live`, skipped when Neo4j or Ollama is not reachable).
+- `README.md` – Task 3 setup, settings, usage for Task 4, guardrails, demo and tests.
+- `.env.example` (`REPORT_MAX_LLM`, `REPORT_CACHE_PATH`), `requirements.txt` (`ollama`).
+
+**Checks**
+- Unit suite: **309 passed, 1 skipped** (the Task 1 comparison test, until `nibir` is merged).
+- `python scripts/demo_task3.py --no-graph` runs end to end without Neo4j or Ollama (template cards and two warnings).
+- Live tests could not run in the build environment (no Neo4j or Ollama there); they need to be run once on a laptop
+  with Neo4j Desktop and Ollama before the demo.
+
+**Merge notes for Task 4**
+- `requirements.txt` and `.env.example` also change on `nibir`; both sides only add lines, so keep both blocks
+  (`ollama>=0.4` appears in both: keep one).

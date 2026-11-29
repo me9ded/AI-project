@@ -105,3 +105,89 @@ tests; answers that depend on the date (such as the recommended Log4j upgrade) m
 
 The component was built test-first (Red → Green → Refactor); the commit history on the
 `brian` branch shows each failing test before the code that made it pass.
+
+## Task 3 – AI Analysis, Report Generation & Graph RAG
+
+Loads Task 2's records into Neo4j, reads one fact sheet per vulnerability back with a Cypher query, and asks
+the local Llama model (Ollama) to explain each one: what it is, what an attacker could do, and how to fix it.
+Code checks every answer before it reaches the user. The model only explains facts it is given; severity,
+CVSS score, KEV flag and fixed versions are copied from the record by code.
+
+- Code: `src/graph/` (schema, loader, Cypher query) and `src/analysis/` (prompts, report, guardrails)
+- Spec: [docs/task3-brief.md](docs/task3-brief.md) · Prompt log: [docs/prompt-log-task3.md](docs/prompt-log-task3.md)
+
+### Setup
+
+On top of the Task 2 setup:
+
+1. `pip install -r requirements.txt` (adds `neo4j` and `ollama`).
+2. Install [Ollama](https://ollama.com/download) and run `ollama pull llama3.1:8b` once. It's the same model as Task 1.
+3. Neo4j: start a database in Neo4j Desktop (or use the team's AuraDB Free instance) and fill in `.env`:
+
+| Variable | Default | What it does |
+|----------|---------|--------------|
+| `NEO4J_URI` | none | `bolt://localhost:7687` for Desktop, `neo4j+s://….databases.neo4j.io` for AuraDB. Blank = no graph: the report is built from Task 2's records directly, with a warning. |
+| `NEO4J_USER`, `NEO4J_PASSWORD` | `neo4j`, none | Database login |
+| `NEO4J_DATABASE` | default database | Only if you created another database |
+| `OLLAMA_MODEL`, `OLLAMA_HOST`, `OLLAMA_TIMEOUT` | `llama3.1:8b`, local, 120 | Same settings as Task 1 |
+| `REPORT_MAX_LLM` | 10 | How many of the most severe vulnerabilities get an AI explanation; the rest get template text |
+| `REPORT_CACHE_PATH` | `cache/reports.sqlite3` | Cache of checked answers, so a second run is instant |
+
+The constraints in `src/graph/schema.cypher` are created automatically on first use.
+
+### Usage
+
+```python
+from src.retrieval import retrieve
+from src.analysis import analyze
+
+result = retrieve(extraction)              # Task 2
+report = analyze(result)                   # plain dict, ready to return from FastAPI
+
+for card in report["cards"]:               # most severe first
+    print(card["vuln_id"], card["severity"], card["in_kev"], card["generated_by"])
+    print(card["explanation"], card["impact"], card["mitigation"], card["citations"])
+print(report["warnings"], report["guardrail_log"], report["graph_used"])
+```
+
+- `analyze()` never crashes because Neo4j or Ollama is down. Without Neo4j it uses Task 2's records; without
+  Ollama every card uses the template text. `warnings` says which happened, so the UI can show it.
+- Each card has `generated_by`: `"llm"` (the answer passed every check) or `"template"` (built only from record
+  fields, after two rejected answers or when Ollama is off).
+- `guardrail_log` lists every rejected answer and why (invented CVE, link that is not a source, version that is
+  not a fix). Task 5 counts these.
+- For the API, open one Neo4j driver at start-up and pass it in: `analyze(result, driver=driver)`
+  (`from src.graph import connect`).
+
+### Guardrails
+
+Every answer is checked before it is shown. A failed check is retried once with the problems listed; a second
+failure gives the template card.
+
+1. `cve_id` must be the vulnerability that was asked about.
+2. Any CVE, GHSA or PYSEC ID in the text must be that vulnerability, one of its aliases, or named in its summary.
+3. Citations that are not sources are removed; a link in the text that is not a source fails the check.
+4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version.
+
+### Demo (proposal 4.3, step 3)
+
+```
+python scripts/demo_task3.py                   # Log4Shell: cards, guardrail log, Cypher for Neo4j Browser
+python scripts/demo_task3.py jinja2            # the pip-audit screenshot input
+python scripts/demo_task3.py --guardrail-demo  # first answer replaced by a simulated hallucination,
+                                               # to show the check rejecting it
+```
+
+It uses Task 2's saved output in `tests/fixtures/t3/`, so it needs no internet. Run it once before the demo so
+the answers are cached.
+
+### Tests
+
+```
+python -m pytest                                          # unit tests: no Neo4j, Ollama or network
+python -m pytest -m live tests/integration/test_graph_live.py   # real Neo4j round trip and one real report
+```
+
+The unit tests use an in-memory graph that answers the same queries, and a fake model that reads the CONTEXT
+block or plays back bad answers (invented CVE, wrong version, foreign link, broken JSON, Ollama down). The live
+tests run the real Cypher on Neo4j Desktop or AuraDB and skip themselves if it isn't reachable.
