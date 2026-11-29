@@ -27,7 +27,7 @@ FOREACH (url IN r.sources |
 FOREACH (alias IN r.aliases |
     MERGE (adv:Advisory {id: alias})
     MERGE (adv)-[:ALIAS_OF]->(c))
-FOREACH (_ IN CASE WHEN r.package_key IS NULL THEN [] ELSE [1] END |
+FOREACH (has_package IN CASE WHEN r.package_key IS NULL THEN [] ELSE [true] END |
     MERGE (p:Package {key: r.package_key})
     SET p.name = r.package_name, p.ecosystem = r.ecosystem
     MERGE (v:Version {key: r.version_key})
