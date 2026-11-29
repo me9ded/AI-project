@@ -96,3 +96,36 @@ Spec: `docs/task3-brief.md`.
 - Bad citations are removed instead of rejecting the answer (proposal rule 3); an unknown URL inside the text is
   rejected, because the user would click it.
 - Version pattern ignores CVE numbers and dates (`CVE-2021-44228`, `2021-12-10`).
+
+---
+
+## Step 4 – Prompts, report generation and analyze() (2026-11-29)
+
+**Prompt**
+> (same session) Build prompts.py and report.py: one Ollama call per CVE with JSON-schema output, temperature 0.2,
+> severity set by code, guardrails after every answer, one retry, then the template card. Add analyze() for Task 4.
+
+**Files**
+- `src/analysis/prompts.py` – system prompt (the five proposal rules plus KEV and upgrade guidance), CONTEXT block,
+  retry message.
+- `src/analysis/report.py` – `explain()` for one vulnerability, `generate_report()` for all; Ollama settings shared
+  with Task 1 (`OLLAMA_MODEL`, `OLLAMA_HOST`, `OLLAMA_TIMEOUT`); `REPORT_MAX_LLM`; SQLite cache of checked answers.
+- `src/analysis/__init__.py` – `analyze(result) -> dict` and `build_report()`: graph first, records if Neo4j is down.
+- `tests/unit/test_report.py` – 29 tests. `FakeModel` reads the CONTEXT block and answers like the model, or plays
+  back scripted bad answers (invented CVE, wrong version, foreign link, broken JSON, Ollama down).
+
+**Checks**
+- Full suite: **309 passed, 1 skipped** (211 Task 2 + 98 Task 3).
+- `analyze()` output goes through `json.dumps` and validates back into `Report` (test), so Task 4 can return it as is.
+
+**What had to be fixed or decided**
+- Ollama down must not cost one timeout per CVE: after the first failure every remaining card uses the template and
+  one warning explains why.
+- Jackson databind 2.9.8 has about 60 CVEs; at ~20 s per answer on a CPU that is 20 minutes. Only the
+  `REPORT_MAX_LLM` (default 10) most severe go to the model, the rest get template cards, with a warning (risk T3-R3).
+- Answers are cached by a hash of the exact context, prompt version and model, so a changed record can never reuse an
+  old answer. Cached answers are checked again by the guardrails; template cards are never cached.
+- `src.graph` uses `src.analysis.schema`, so `src.analysis` imports `src.graph` inside `build_report()` to avoid a
+  circular import.
+- The model may add fields such as `severity`; `Finding` ignores them and the card copies severity from the record
+  (test).

@@ -43,7 +43,8 @@ def connect(env: dict | None = None):
         from neo4j import GraphDatabase
     except ImportError as error:
         raise GraphUnavailable("the 'neo4j' package is not installed") from error
-    driver = GraphDatabase.driver(uri, auth=(env.get("NEO4J_USER") or "neo4j", env.get("NEO4J_PASSWORD") or ""))
+    driver = GraphDatabase.driver(uri, auth=(env.get("NEO4J_USER") or "neo4j", env.get("NEO4J_PASSWORD") or ""),
+                                  connection_timeout=10)
     try:
         driver.verify_connectivity()
     except Exception as error:   # wrong password, server down, DNS... all mean "no graph"
