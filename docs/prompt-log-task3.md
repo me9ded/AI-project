@@ -68,3 +68,31 @@ Spec: `docs/task3-brief.md`.
 - Pattern comprehensions collect CWEs, fixes, sources and aliases without multiplying rows.
 - Neo4j could not be installed in the build environment, so the real Cypher is covered by a live test (step 5) to run
   on Neo4j Desktop or AuraDB.
+
+---
+
+## Step 3 – Guardrails and the template card (2026-11-29)
+
+**Prompt**
+> (same session) Build src/analysis/guardrails.py: the checks after generation from proposal 2.2.2 (allowed CVEs,
+> identifier scan, citation check, version check) and the template report used when the model fails twice.
+
+**Files**
+- `src/analysis/guardrails.py` – `check_finding()`, `template_finding()`, `build_card()`.
+- `tests/unit/test_guardrails.py` – 35 tests (one skips until Task 1 is merged).
+
+**Checks**
+- Every template card for both demo inputs passes the same guardrails (test), so the fallback can never be the thing
+  that shows a wrong ID, link or version.
+- Tested against Task 1's real `find_ids()` by merging `nibir` into a scratch copy: same IDs found.
+- Full suite: **280 passed, 1 skipped** (211 Task 2 + 69 Task 3).
+
+**What had to be fixed or decided**
+- Rule 4 would have rejected the best advice for Log4Shell: the package-wide upgrade (2.25.4) is not in that CVE's
+  own fixed list. The recommended upgrade and the installed version are allowed too.
+- An NVD summary can name another CVE ("the fix for CVE-2021-44228 was incomplete"), so IDs and links written in
+  the summary are allowed in the text.
+- Only the mitigation is checked for versions: the explanation legitimately says "2.0-beta9 through 2.14.1".
+- Bad citations are removed instead of rejecting the answer (proposal rule 3); an unknown URL inside the text is
+  rejected, because the user would click it.
+- Version pattern ignores CVE numbers and dates (`CVE-2021-44228`, `2021-12-10`).
