@@ -1,5 +1,7 @@
 # AI-Powered CVE Tracker
 
+[![Tests](https://github.com/me9ded/AI-project/actions/workflows/tests.yml/badge.svg)](https://github.com/me9ded/AI-project/actions/workflows/tests.yml)
+
 CST8327 Section 011, Group 5. A web app that turns scanner output, logs and screenshots
 into a grounded vulnerability report (see the group proposal for the full design).
 
@@ -94,9 +96,23 @@ no network and checks the answers match. It exits with code 1 and says
 
 ### Tests
 
+The tests run on GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)), not on our laptops:
+
+- **Unit tests** (no network, about 5 seconds) run on every push to any branch and on every pull request
+  to `main`, with Python 3.11 and 3.12. A red check on a PR means it should not be merged.
+- **Live checks** against the real APIs (`pytest -m live`) run every Monday, or by hand:
+  **Actions → Tests → Run workflow** and tick *live* (uses the optional `NVD_API_KEY` secret).
+- **Merged** (by hand, tick *merged*): the unit tests after merging the task branches that are not on
+  `main` yet, so tests that need Task 1 or 3 run too.
+
+Reading the results: open the run for your commit in the **Actions** tab (the pytest summary is on the
+run page), or from a terminal:
+
 ```bash
-python -m pytest            # unit tests: no network, no real waiting (about 5 seconds)
-python -m pytest -m live    # live checks against the real APIs (about 1 minute without a key)
+gh run list --workflow tests.yml --branch <your-branch>   # latest runs
+gh run watch                                              # follow a run live
+gh run view <run-id> --log-failed                         # only the failing output
+gh workflow run tests.yml -f live=true                    # start the live checks (once tests.yml is on main)
 ```
 
 The unit tests use saved API responses in [`tests/fixtures/t2/`](tests/fixtures/t2/).
@@ -133,7 +149,7 @@ python tests/eval_set/make_charts.py             # PNG charts from the two summa
 - The first run fills Task 2's cache (slow without an `NVD_API_KEY`); later runs use the cache.
 - On macOS with the python.org installer, run "Install Certificates.command" once (or set `SSL_CERT_FILE` to
   `certifi`'s bundle), otherwise EasyOCR cannot download its models and every screenshot reads as empty.
-- `python -m pytest` includes the Task 5 unit tests (no network or Ollama needed).
+- The Task 5 unit tests (no network or Ollama needed) run with the others in the **Tests** workflow.
 
 ### Running it on GitHub Actions
 
