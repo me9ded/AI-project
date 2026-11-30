@@ -32,7 +32,7 @@ runs:
         done
         git log --oneline -5
 
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.12"
         cache: pip
@@ -45,14 +45,14 @@ runs:
         python -m pip install -r requirements.txt matplotlib
 
     - name: Cache EasyOCR models
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.EasyOCR
         key: easyocr-models-v1
 
     - name: Cache the Ollama model
       if: inputs.ollama-model != ''
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.ollama/models
         key: ollama-${{ inputs.ollama-model }}
