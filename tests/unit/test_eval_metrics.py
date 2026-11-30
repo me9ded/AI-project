@@ -129,3 +129,11 @@ def test_summarise_uses_micro_averages():
 def test_summarise_empty_group_has_no_ratios():
     total = summarise([])
     assert total["precision"] is None and total["recall"] is None and total["inputs"] == 0
+
+
+def test_find_ids_agrees_with_task1_once_it_is_merged():
+    patterns = pytest.importorskip("src.parser.patterns", reason="Task 1 (src/parser) is not merged yet")
+    text = ("CVE-2021-44228 cve-2021-45046 GHSA-jfh8-c2jp-5v3q PYSEC-2021-66 CVE-2017-something "
+            "GHSA-JFH8-C2JP-5V3Q PYSEC-2019-217")
+    cve_ids, advisory_ids = patterns.find_ids(text)
+    assert find_ids(text) == cve_ids + advisory_ids
