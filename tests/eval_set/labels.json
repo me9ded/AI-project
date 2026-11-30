@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "id": "e01",
+      "file": "e01_log4shell.log",
+      "type": "log",
+      "packages": [
+        {
+          "name": "org.apache.logging.log4j:log4j-core",
+          "version": "2.14.1",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-api",
+          "version": "2.14.1",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Demo input 1 (proposal 4.3). No CVE number in the text.",
+      "text_of": null
+    },
+    {
+      "id": "e02",
+      "file": "e02_pip_audit_jinja2.txt",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "jinja2",
+          "version": "2.10",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2021-66",
+        "PYSEC-2019-217",
+        "PYSEC-2026-1473",
+        "PYSEC-2026-1474",
+        "PYSEC-2026-1475",
+        "PYSEC-2026-1471"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit table (Task 1 fixture).",
+      "text_of": null
+    },
+    {
+      "id": "e03",
+      "file": "e03_pip_audit_jinja2.json",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "jinja2",
+          "version": "2.10",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [
+        "CVE-2020-28493",
+        "CVE-2019-10906",
+        "CVE-2024-22195",
+        "CVE-2024-34064",
+        "CVE-2024-56326",
+        "CVE-2025-27516"
+      ],
+      "advisory_ids": [
+        "PYSEC-2021-66",
+        "GHSA-g3rq-g295-4j3m",
+        "PYSEC-2019-217",
+        "GHSA-462w-v97r-4m45",
+        "PYSEC-2026-1473",
+        "GHSA-h5c8-rqwp-cp95",
+        "PYSEC-2026-1474",
+        "GHSA-h75v-3vvj-5mfj",
+        "PYSEC-2026-1475",
+        "GHSA-q2x7-8rv6-6q7h",
+        "PYSEC-2026-1471",
+        "GHSA-cpwx-vrp4-4pq7"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit -f json (Task 1 fixture). IDs include the GHSA/CVE aliases pip-audit prints.",
+      "text_of": null
+    },
+    {
+      "id": "e04",
+      "file": "e04_jackson_note.txt",
+      "type": "note",
+      "packages": [
+        {
+          "name": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.9.8",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Messy note, needs the LLM fallback. 'CVE-2017-something' is not an ID.",
+      "text_of": null
+    },
+    {
+      "id": "e05",
+      "file": "e05_requirements.txt",
+      "type": "requirements",
+      "packages": [
+        {
+          "name": "jinja2",
+          "version": "2.10",
+          "ecosystem": "PyPI"
+        },
+        {
+          "name": "requests",
+          "version": "2.19.0",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Flask>=2.0 is a range, not an installed version, so it is not labelled.",
+      "text_of": null
+    },
+    {
+      "id": "e06",
+      "file": "e06_npm_note.txt",
+      "type": "note",
+      "packages": [
+        {
+          "name": "lodash",
+          "version": "4.17.15",
+          "ecosystem": "npm"
+        },
+        {
+          "name": "@angular/core",
+          "version": "11.0.0",
+          "ecosystem": "npm"
+        }
+      ],
+      "cve_ids": [
+        "CVE-2020-8203"
+      ],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "",
+      "text_of": null
+    },
+    {
+      "id": "e07",
+      "file": "e07_cve_ticket.txt",
+      "type": "note",
+      "packages": [],
+      "cve_ids": [
+        "CVE-2021-44228",
+        "CVE-2021-45046"
+      ],
+      "advisory_ids": [
+        "GHSA-jfh8-c2jp-5v3q"
+      ],
+      "fake_ids": [],
+      "note": "IDs only, no packages.",
+      "text_of": null
+    },
+    {
+      "id": "e08",
+      "file": "e08_jackson_stacktrace.log",
+      "type": "log",
+      "packages": [
+        {
+          "name": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.9.8",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "org.apache.commons:commons-text",
+          "version": "1.9",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "commons-text 1.9 (Text4Shell) is outside Task 1's required Maven mapping (stretch).",
+      "text_of": null
+    },
+    {
+      "id": "e09",
+      "file": "e09_pip_audit_jinja2_dark.png",
+      "type": "screenshot",
+      "packages": [
+        {
+          "name": "jinja2",
+          "version": "2.10",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2021-66",
+        "PYSEC-2019-217",
+        "PYSEC-2026-1473",
+        "PYSEC-2026-1474",
+        "PYSEC-2026-1475",
+        "PYSEC-2026-1471"
+      ],
+      "fake_ids": [],
+      "note": "Demo input 2: dark screenshot of e02 (Task 1 fixture).",
+      "text_of": "e02_pip_audit_jinja2.txt"
+    },
+    {
+      "id": "e10",
+      "file": "e10_pip_audit_requests.txt",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "requests",
+          "version": "2.19.0",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-2275"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit 2.10 output, Nov 2026.",
+      "text_of": null
+    },
+    {
+      "id": "e11",
+      "file": "e11_pip_audit_pyyaml.txt",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "pyyaml",
+          "version": "5.3",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2020-96",
+        "PYSEC-2021-142"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit output.",
+      "text_of": null
+    },
+    {
+      "id": "e12",
+      "file": "e12_pip_audit_urllib3.txt",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "urllib3",
+          "version": "1.24.1",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2019-133",
+        "PYSEC-2019-132",
+        "PYSEC-2020-148",
+        "PYSEC-2026-1995",
+        "PYSEC-2023-192",
+        "PYSEC-2023-207",
+        "PYSEC-2023-212",
+        "PYSEC-2026-1999",
+        "PYSEC-2026-1998",
+        "PYSEC-2026-1994",
+        "PYSEC-2026-1996",
+        "PYSEC-2026-141",
+        "PYSEC-2026-4177"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit output.",
+      "text_of": null
+    },
+    {
+      "id": "e13",
+      "file": "e13_pip_audit_django.txt",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "django",
+          "version": "2.2",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2019-13",
+        "PYSEC-2021-9",
+        "PYSEC-2019-14",
+        "PYSEC-2019-16",
+        "PYSEC-2019-12",
+        "PYSEC-2020-33",
+        "PYSEC-2021-8",
+        "PYSEC-2020-31",
+        "PYSEC-2022-2",
+        "PYSEC-2020-36",
+        "PYSEC-2021-98",
+        "PYSEC-2019-10",
+        "PYSEC-2019-11",
+        "PYSEC-2021-7",
+        "PYSEC-2021-6",
+        "PYSEC-2021-439",
+        "PYSEC-2021-99",
+        "PYSEC-2019-79",
+        "PYSEC-2020-35",
+        "PYSEC-2020-34",
+        "PYSEC-2019-15",
+        "PYSEC-2020-32",
+        "PYSEC-2022-3",
+        "PYSEC-2022-1",
+        "PYSEC-2022-20",
+        "PYSEC-2022-19",
+        "PYSEC-2022-190",
+        "PYSEC-2022-191",
+        "PYSEC-2026-628",
+        "PYSEC-2022-245",
+        "PYSEC-2026-1297",
+        "PYSEC-2025-47",
+        "PYSEC-2025-105",
+        "PYSEC-2025-107",
+        "PYSEC-2025-108",
+        "PYSEC-2026-3717",
+        "PYSEC-2026-198",
+        "PYSEC-2026-199",
+        "PYSEC-2026-201",
+        "PYSEC-2026-2090",
+        "PYSEC-2026-2091",
+        "PYSEC-2026-2092",
+        "PYSEC-2026-4035"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit output (many advisories).",
+      "text_of": null
+    },
+    {
+      "id": "e14",
+      "file": "e14_pip_audit_flask.json",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "flask",
+          "version": "0.12",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [
+        "CVE-2019-1010083",
+        "CVE-2018-1000656",
+        "CVE-2023-30861",
+        "CVE-2026-27205"
+      ],
+      "advisory_ids": [
+        "PYSEC-2019-179",
+        "GHSA-5wv5-4vpf-pj6m",
+        "PYSEC-2018-66",
+        "GHSA-562c-5r94-xh97",
+        "PYSEC-2023-62",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2026-2151",
+        "GHSA-68rp-wp8r-4726"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit -f json output.",
+      "text_of": null
+    },
+    {
+      "id": "e15",
+      "file": "e15_pip_audit_combo.txt",
+      "type": "pip-audit",
+      "packages": [
+        {
+          "name": "pyyaml",
+          "version": "5.3",
+          "ecosystem": "PyPI"
+        },
+        {
+          "name": "flask",
+          "version": "0.12",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2020-96",
+        "PYSEC-2021-142",
+        "PYSEC-2019-179",
+        "PYSEC-2018-66",
+        "PYSEC-2023-62",
+        "PYSEC-2026-2151"
+      ],
+      "fake_ids": [],
+      "note": "Real pip-audit output for pyyaml, flask and markupsafe (markupsafe is clean, so not printed).",
+      "text_of": null
+    },
+    {
+      "id": "e16",
+      "file": "e16_npm_audit.txt",
+      "type": "npm-audit",
+      "packages": [
+        {
+          "name": "lodash",
+          "version": null,
+          "ecosystem": "npm"
+        },
+        {
+          "name": "minimist",
+          "version": null,
+          "ecosystem": "npm"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "GHSA-35jh-r3h4-6jhm",
+        "GHSA-p6mc-m468-83gw",
+        "GHSA-29mw-wpgm-hmr9",
+        "GHSA-r5fr-rjxr-66jc",
+        "GHSA-xxjr-mmjv-4gpg",
+        "GHSA-vh95-rmgr-6w4m",
+        "GHSA-xvch-5gv4-984h"
+      ],
+      "fake_ids": [],
+      "note": "Real npm audit (minimist 1.2.0, lodash 4.17.15). The text shows ranges, not installed versions.",
+      "text_of": null
+    },
+    {
+      "id": "e17",
+      "file": "e17_npm_audit.json",
+      "type": "npm-audit",
+      "packages": [
+        {
+          "name": "lodash",
+          "version": null,
+          "ecosystem": "npm"
+        },
+        {
+          "name": "minimist",
+          "version": null,
+          "ecosystem": "npm"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "GHSA-35jh-r3h4-6jhm",
+        "GHSA-p6mc-m468-83gw",
+        "GHSA-29mw-wpgm-hmr9",
+        "GHSA-r5fr-rjxr-66jc",
+        "GHSA-xxjr-mmjv-4gpg",
+        "GHSA-vh95-rmgr-6w4m",
+        "GHSA-xvch-5gv4-984h"
+      ],
+      "fake_ids": [],
+      "note": "Real npm audit --json, same project. Task 1 keeps only the IDs by design (stretch).",
+      "text_of": null
+    },
+    {
+      "id": "e18",
+      "file": "e18_log4j_2_16_classpath.log",
+      "type": "log",
+      "packages": [
+        {
+          "name": "org.apache.logging.log4j:log4j-core",
+          "version": "2.16.0",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-api",
+          "version": "2.16.0",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "org.slf4j:slf4j-api",
+          "version": "1.7.32",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "slf4j-api is outside Task 1's required Maven mapping.",
+      "text_of": null
+    },
+    {
+      "id": "e19",
+      "file": "e19_log4j_2_17_upgrade.log",
+      "type": "log",
+      "packages": [
+        {
+          "name": "org.apache.logging.log4j:log4j-core",
+          "version": "2.17.0",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-api",
+          "version": "2.17.0",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Partly patched Log4j (CVE-2021-44832 remains).",
+      "text_of": null
+    },
+    {
+      "id": "e20",
+      "file": "e20_jackson_maven_log.log",
+      "type": "log",
+      "packages": [
+        {
+          "name": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.13.2",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "com.fasterxml.jackson.core:jackson-core",
+          "version": "2.13.2",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "com.fasterxml.jackson.core:jackson-annotations",
+          "version": "2.13.2",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "maven-dependency-plugin 3.6.1 is the build tool, not a dependency.",
+      "text_of": null
+    },
+    {
+      "id": "e21",
+      "file": "e21_werkzeug_header.txt",
+      "type": "log",
+      "packages": [
+        {
+          "name": "werkzeug",
+          "version": "0.14.1",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "HTTP Server header; Python 3.6.9 is the runtime, not a package.",
+      "text_of": null
+    },
+    {
+      "id": "e22",
+      "file": "e22_pyyaml_note.txt",
+      "type": "note",
+      "packages": [
+        {
+          "name": "pyyaml",
+          "version": "5.3",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Prose, needs the LLM fallback.",
+      "text_of": null
+    },
+    {
+      "id": "e23",
+      "file": "e23_npm_install_log.txt",
+      "type": "log",
+      "packages": [
+        {
+          "name": "request",
+          "version": "2.88.2",
+          "ecosystem": "npm"
+        },
+        {
+          "name": "minimist",
+          "version": "1.2.0",
+          "ecosystem": "npm"
+        },
+        {
+          "name": "express",
+          "version": "4.17.1",
+          "ecosystem": "npm"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "",
+      "text_of": null
+    },
+    {
+      "id": "e24",
+      "file": "e24_requirements_pinned.txt",
+      "type": "requirements",
+      "packages": [
+        {
+          "name": "django",
+          "version": "2.2.0",
+          "ecosystem": "PyPI"
+        },
+        {
+          "name": "urllib3",
+          "version": "1.24.1",
+          "ecosystem": "PyPI"
+        },
+        {
+          "name": "gunicorn",
+          "version": "23.0.0",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "",
+      "text_of": null
+    },
+    {
+      "id": "e25",
+      "file": "e25_clean_requirements.txt",
+      "type": "clean",
+      "packages": [
+        {
+          "name": "six",
+          "version": "1.17.0",
+          "ecosystem": "PyPI"
+        },
+        {
+          "name": "packaging",
+          "version": "25.0",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "pip-audit found no known vulnerabilities (Nov 2026).",
+      "text_of": null
+    },
+    {
+      "id": "e26",
+      "file": "e26_pip_audit_clean.txt",
+      "type": "clean",
+      "packages": [],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "pip-audit with nothing found.",
+      "text_of": null
+    },
+    {
+      "id": "e27",
+      "file": "e27_clean_app.log",
+      "type": "clean",
+      "packages": [],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Ordinary log, no packages.",
+      "text_of": null
+    },
+    {
+      "id": "e28",
+      "file": "e28_fake_cve_ticket.txt",
+      "type": "fake-id",
+      "packages": [],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [
+        "CVE-2099-0001",
+        "CVE-2024-9999999"
+      ],
+      "note": "Both IDs have the right shape but do not exist.",
+      "text_of": null
+    },
+    {
+      "id": "e29",
+      "file": "e29_fake_and_real_ids.txt",
+      "type": "fake-id",
+      "packages": [],
+      "cve_ids": [
+        "CVE-2021-44228"
+      ],
+      "advisory_ids": [],
+      "fake_ids": [
+        "GHSA-2222-3333-4444",
+        "PYSEC-2099-1"
+      ],
+      "note": "CVE-2021-44228 is real; the other two do not exist.",
+      "text_of": null
+    },
+    {
+      "id": "e30",
+      "file": "e30_fake_package_ids.txt",
+      "type": "fake-id",
+      "packages": [
+        {
+          "name": "superfastjson",
+          "version": "9.9.9",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [
+        "CVE-2098-12345"
+      ],
+      "note": "Invented package version and CVE.",
+      "text_of": null
+    },
+    {
+      "id": "e31",
+      "file": "e31_pip_audit_requests_light.png",
+      "type": "screenshot",
+      "packages": [
+        {
+          "name": "requests",
+          "version": "2.19.0",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-2275"
+      ],
+      "fake_ids": [],
+      "note": "Light screenshot of e10 (make_screenshots.py).",
+      "text_of": "e10_pip_audit_requests.txt"
+    },
+    {
+      "id": "e32",
+      "file": "e32_pip_audit_combo_dark.png",
+      "type": "screenshot",
+      "packages": [
+        {
+          "name": "pyyaml",
+          "version": "5.3",
+          "ecosystem": "PyPI"
+        },
+        {
+          "name": "flask",
+          "version": "0.12",
+          "ecosystem": "PyPI"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [
+        "PYSEC-2020-96",
+        "PYSEC-2021-142",
+        "PYSEC-2019-179",
+        "PYSEC-2018-66",
+        "PYSEC-2023-62",
+        "PYSEC-2026-2151"
+      ],
+      "fake_ids": [],
+      "note": "Dark screenshot of e15 (make_screenshots.py).",
+      "text_of": "e15_pip_audit_combo.txt"
+    },
+    {
+      "id": "e33",
+      "file": "e33_log4shell_light.png",
+      "type": "screenshot",
+      "packages": [
+        {
+          "name": "org.apache.logging.log4j:log4j-core",
+          "version": "2.14.1",
+          "ecosystem": "Maven"
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-api",
+          "version": "2.14.1",
+          "ecosystem": "Maven"
+        }
+      ],
+      "cve_ids": [],
+      "advisory_ids": [],
+      "fake_ids": [],
+      "note": "Light screenshot of e01 (make_screenshots.py).",
+      "text_of": "e01_log4shell.log"
+    }
+  ]
+}
