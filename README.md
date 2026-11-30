@@ -167,7 +167,8 @@ failure gives the template card.
 1. `cve_id` must be the vulnerability that was asked about.
 2. Any CVE, GHSA or PYSEC ID in the text must be that vulnerability, one of its aliases, or named in its summary.
 3. Citations that are not sources are removed; a link in the text that is not a source fails the check.
-4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version.
+4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version,
+   and every version in the explanation or impact must be written in the summary.
 
 ### Demo (proposal 4.3, step 3)
 

@@ -121,9 +121,22 @@ def test_fixed_recommended_and_installed_versions_are_allowed(log4shell, version
     assert problems == []
 
 
-def test_versions_outside_the_mitigation_are_not_checked(log4shell):
-    _, problems = check_finding(good(explanation="Versions 2.0-beta9 to 2.14.1 are affected."), log4shell)
+def test_versions_in_the_explanation_must_be_written_in_the_summary(log4shell):
+    _, problems = check_finding(good(explanation="Versions 2.0-beta9 through 2.15.0 are affected."), log4shell)
     assert problems == []
+
+
+def test_installed_version_called_the_fix_is_rejected():
+    """Real Llama 3.1 8B answer (2026-11-29): it called the user's version the incomplete fix."""
+    context = contexts_from_records(load_retrieval("log4shell"))[1]
+    assert context.vuln_id == "CVE-2021-45046"
+    finding = Finding(cve_id="CVE-2021-45046",
+                      explanation="The Apache Log4j vulnerability was not fully fixed in version 2.14.1.",
+                      impact="An attacker could execute arbitrary code.",
+                      mitigation="Upgrade log4j-core to 2.25.4 or later.", citations=[])
+    _, problems = check_finding(finding, context)
+    assert problems == ["explanation or impact mentions version 2.14.1, which the summary does not mention; "
+                        "only use versions written in the summary"]
 
 
 def test_cve_numbers_and_dates_are_not_versions():

@@ -156,3 +156,25 @@ Spec: `docs/task3-brief.md`.
 **Merge notes for Task 4**
 - `requirements.txt` and `.env.example` also change on `nibir`; both sides only add lines, so keep both blocks
   (`ollama>=0.4` appears in both: keep one).
+
+---
+
+## Step 6 – First run with the real model (2026-11-29)
+
+**Prompt**
+> python scripts/demo_task3.py --no-graph --max-llm 3   (output pasted back from the Mac, Llama 3.1 8B on Ollama)
+
+**What the real model did**
+- All 3 answers passed the guardrails; the upgrade advice (2.25.4) was right on every card.
+- CVE-2021-45046: "was not fully fixed in version 2.14.1". Wrong: 2.14.1 is the user's version and the incomplete
+  fix was 2.15.0. The summary only says "Incomplete fix for Apache Log4j vulnerability", so the model guessed.
+- The same card added "If no fixed version is available, refer to the sources" although a fix exists.
+- Mitigations said "Upgrade the package" instead of naming it.
+
+**What was changed**
+- New guardrail (rule 4): versions in the explanation and impact must be written in the summary. The real answer is
+  now a test case and is rejected.
+- Prompt `t3-v2`: installed_version is not the bug or fix version; mitigation is one sentence naming the package;
+  the "no fix" sentence only when there is no fix. The CONTEXT block gets `package_short` ("log4j-core").
+  The new prompt version means old cached answers are not reused.
+- Full suite: **311 passed, 1 skipped**.

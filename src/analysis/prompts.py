@@ -6,9 +6,10 @@ short enough for an 8-billion-parameter model on a laptop.
 
 import json
 
+from src.analysis.guardrails import short_name
 from src.analysis.schema import VulnContext
 
-PROMPT_VERSION = "t3-v1"   # change it when the prompt changes, so cached answers are not reused
+PROMPT_VERSION = "t3-v2"   # change it when the prompt changes, so cached answers are not reused
 
 SYSTEM_PROMPT = """You explain one software vulnerability to a developer for a security tool.
 You get a CONTEXT block in JSON and return JSON that matches the schema. Rules:
@@ -16,16 +17,18 @@ You get a CONTEXT block in JSON and return JSON that matches the schema. Rules:
 2. Never mention a CVE, GHSA or PYSEC identifier, or a version number, that is not written in the CONTEXT.
 3. "cve_id" is exactly the CONTEXT's vuln_id.
 4. "explanation": what the problem is, in plain English, 2 to 3 short sentences. No marketing language.
+   Only mention a version if the summary writes it. installed_version is the version the user runs; it is
+   NOT the version that has the bug or the fix, so never say it was "fixed" or "not fully fixed".
 5. "impact": what an attacker could do, 1 to 2 short sentences. If in_kev is true, say it is being
    actively exploited and should be fixed first.
-6. "mitigation": the action to take. If recommended_upgrade is set, say to upgrade the package to that
-   version or later. Otherwise use the first version in fixes_above_installed. If there is no fixed version,
-   say so and point to the sources. Do not mention CVSS scores here.
+6. "mitigation": one sentence. Name the package with package_short, e.g. "Upgrade log4j-core to 2.25.4 or
+   later." Use recommended_upgrade if it is set, otherwise the first version in fixes_above_installed.
+   Only if both are empty, say no fixed version is listed and point to the sources. No CVSS scores here.
 7. "citations": the source URLs from the CONTEXT that support what you wrote, copied exactly.
 Write short sentences. Do not repeat the severity or the score; the tool shows them."""
 
 _CONTEXT_FIELDS = (
-    "vuln_id", "aliases", "package", "ecosystem", "installed_version", "summary", "cvss_score", "severity",
+    "vuln_id", "aliases", "package", "package_short", "ecosystem", "installed_version", "summary", "cvss_score", "severity",
     "cwes", "fixed_versions", "fixes_above_installed", "recommended_upgrade", "in_kev", "sources",
 )
 
@@ -33,6 +36,7 @@ _CONTEXT_FIELDS = (
 def context_block(context: VulnContext) -> str:
     """The CONTEXT block: only the fields the model needs, as JSON."""
     data = context.model_dump(include=set(_CONTEXT_FIELDS))
+    data["package_short"] = short_name(context.package)   # "log4j-core" reads better than the Maven coordinate
     ordered = {field: data[field] for field in _CONTEXT_FIELDS}
     return "CONTEXT\n" + json.dumps(ordered, indent=2, ensure_ascii=False)
 

@@ -9,7 +9,9 @@ The five rules:
 2. Every CVE/GHSA/PYSEC ID in the text must be the context's ID, an alias, or written in its summary.
 3. Citations that are not context sources are removed (none left -> the context's sources);
    a URL in the text that is not a source fails the check.
-4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version.
+4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version;
+   every version in the explanation and impact must be written in the summary (the model must not guess
+   which release had the bug or the fix).
 5. (report.py) A failed check is retried once, then the template card is used.
 """
 
@@ -92,6 +94,11 @@ def check_finding(finding: Finding, context: VulnContext) -> tuple[Finding, list
     for version in find_versions(finding.mitigation):
         if version.lower() not in versions:
             problems.append(f"mitigation mentions version {version}, which is not a fixed version in the context")
+    in_summary = {v.lower() for v in find_versions(context.summary)}
+    for version in find_versions(f"{finding.explanation}\n{finding.impact}"):
+        if version.lower() not in in_summary:
+            problems.append(f"explanation or impact mentions version {version}, which the summary does not mention; "
+                            "only use versions written in the summary")
 
     cleaned = finding.model_copy(update={
         "cve_id": context.vuln_id,

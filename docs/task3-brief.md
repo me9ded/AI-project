@@ -64,7 +64,8 @@ A CVE that came only from the input (no package) is stored without a `Version`; 
    A URL written in the text that is not a source fails the check.
 4. Every version number in the mitigation must be a fixed version, the recommended upgrade, or the installed version.
    (The recommended upgrade is allowed on purpose: for Log4Shell the right advice is the package-wide upgrade,
-   which is not in that CVE's own fixed list.)
+   which is not in that CVE's own fixed list.) Every version in the explanation and impact must be written in the
+   summary, so the model cannot guess which release had the bug or the fix.
 5. A failed check is retried once with the problems appended. A second failure gives the **template card**,
    built only from record fields. Every failure is written to `guardrail_log` (Task 5 counts them).
 

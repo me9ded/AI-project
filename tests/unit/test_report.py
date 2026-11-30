@@ -215,6 +215,12 @@ def test_context_block_has_the_facts_and_nothing_internal(contexts):
     assert data["vuln_id"] == "CVE-2021-44228" and data["recommended_upgrade"] == "2.25.4"
     assert data["fixes_above_installed"] == ["2.15.0"]
     assert "version_confirmed" not in data
+    assert data["package_short"] == "log4j-core"
+
+
+def test_system_prompt_warns_about_the_installed_version():
+    assert "installed_version is the version the user runs" in SYSTEM_PROMPT
+    assert "package_short" in SYSTEM_PROMPT
 
 
 def test_system_prompt_has_the_proposal_rules():
