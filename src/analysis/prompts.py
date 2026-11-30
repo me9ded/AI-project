@@ -54,5 +54,6 @@ def retry_message(problems: list[str]) -> dict:
     return {
         "role": "user",
         "content": "Your answer broke the rules:\n" + listed + "\nWrite the JSON finding again using only the "
-                   "CONTEXT. Remove anything that is not written there.",
+                   "CONTEXT. Remove anything that is not written there, and keep following every rule of the "
+                   "system prompt (the mitigation names the package with package_short).",
     }

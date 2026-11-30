@@ -178,3 +178,22 @@ Spec: `docs/task3-brief.md`.
   the "no fix" sentence only when there is no fix. The CONTEXT block gets `package_short` ("log4j-core").
   The new prompt version means old cached answers are not reused.
 - Full suite: **311 passed, 1 skipped**.
+
+---
+
+## Step 7 – Live run on Neo4j Desktop and polish (2026-11-29)
+
+**What was run** (Fouzi's Mac: Neo4j Desktop 2, instance `cve-tracker` on Neo4j 2026.10.2; Ollama, Llama 3.1 8B)
+- `python -m pytest -m live tests/integration/test_graph_live.py -v` → **4 passed**: the real Cypher load and query give
+  the same contexts as the records for both demo inputs, loading twice changes nothing, and a real Log4Shell report
+  through the graph passes the guardrails.
+- `demo_task3.py --guardrail-demo` → the simulated answer was rejected for the invented CVE, the foreign link and the
+  wrong version; the retry passed.
+- `demo_task3.py --no-graph --max-llm 3` (prompt t3-v2) → the model again wrote "2.14.1" for CVE-2021-45046; the new
+  rule rejected it and the retry was clean. A real hallucination caught live.
+
+**Polish**
+- The retry message reminds the model to keep the system prompt's rules (one retry answer had dropped the package name).
+- Warning wording for one card ("the most severe vulnerability was…"); the demo script hides the raw log line
+  because it prints the guardrail log itself.
+- Full suite: **312 passed, 1 skipped**.

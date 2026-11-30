@@ -145,6 +145,13 @@ def test_only_the_most_severe_go_to_the_model(contexts):
                                "use the template text built from the sources."]
 
 
+def test_warning_wording_for_one():
+    contexts = contexts_from_records(load_retrieval("log4shell"))[:2]
+    report = generate_report(contexts, chat=FakeModel(), max_llm=1)
+    assert report.warnings == ["Only the most severe vulnerability was explained by the AI; the other one uses the "
+                               "template text built from the sources."]
+
+
 def test_max_llm_zero_never_calls_the_model(contexts):
     model = FakeModel()
     report = generate_report(contexts, chat=model, max_llm=0)

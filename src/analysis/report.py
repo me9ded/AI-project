@@ -177,8 +177,10 @@ def generate_report(contexts: list[VulnContext], *, chat: ChatFn | None = None, 
         warnings.append("AI explanations are turned off (REPORT_MAX_LLM=0); every card uses the template text "
                         "built from the sources.")
     elif skipped > 0 and not llm_down:
-        warnings.append(f"Only the {max_llm} most severe vulnerabilities were explained by the AI; the other "
-                        f"{skipped} use the template text built from the sources.")
+        top = "most severe vulnerability was" if max_llm == 1 else f"{max_llm} most severe vulnerabilities were"
+        rest = "one uses" if skipped == 1 else f"{skipped} use"
+        warnings.append(f"Only the {top} explained by the AI; the other {rest} the template text built from the "
+                        "sources.")
     return Report(cards=cards, guardrail_log=guardrail_log, warnings=warnings, incomplete=incomplete,
                   graph_used=graph_used)
 

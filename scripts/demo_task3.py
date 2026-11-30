@@ -14,6 +14,7 @@ prints a Cypher query to paste into Neo4j Browser to see the subgraph.
 
 import argparse
 import json
+import logging
 import sys
 import textwrap
 from pathlib import Path
@@ -61,6 +62,7 @@ def main() -> None:
     parser.add_argument("--guardrail-demo", action="store_true", help="simulate one hallucinated answer")
     parser.add_argument("--max-llm", type=int, default=None, help="override REPORT_MAX_LLM")
     args = parser.parse_args()
+    logging.getLogger("src.analysis").setLevel(logging.ERROR)   # the guardrail log is printed below instead
 
     data = json.loads((FIXTURES / f"retrieval_{args.input}.json").read_text(encoding="utf-8"))
     result = RetrievalResult.model_validate(data)
