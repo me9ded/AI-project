@@ -1,0 +1,5 @@
+extraction_method,inputs,exact_inputs,packages_correct,packages_wrong,packages_missed,precision,recall
+llm,2,2,2,0,0,1.000,1.000
+ocr+regex,4,4,6,0,0,1.000,1.000
+parser,2,2,2,0,0,1.000,1.000
+regex,25,20,30,4,7,0.882,0.811

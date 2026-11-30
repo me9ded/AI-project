@@ -37,13 +37,13 @@ ROW_FIELDS = [
     "input_id", "type", "file", "source_type", "extraction_method",
     "pkg_tp", "pkg_fp", "pkg_fn", "extraction_exact",
     "expected", "reported", "tp", "missed", "hallucinated", "precision", "recall",
-    "missed_ids", "hallucinated_ids", "text_hallucinated_ids",
+    "missed_ids", "hallucinated_ids", "other_ids_in_text",
     "severity_agree", "severity_compared", "cards_llm", "cards_template", "guardrail_events",
     "incomplete", "seconds", "error",
 ]
 SUMMARY_FIELDS = [
     "group", "inputs", "expected", "reported", "true_positives", "precision", "recall", "missed",
-    "hallucinated", "inputs_with_hallucination", "text_hallucinated", "severity_agreement",
+    "hallucinated", "inputs_with_hallucination", "other_ids_in_text", "severity_agreement",
     "extraction_precision", "extraction_recall", "extraction_exact_inputs", "guardrail_events",
     "cards_llm", "cards_template", "errors", "mean_seconds",
 ]
@@ -82,7 +82,7 @@ def score_run(label: dict, expected: list[dict], run: dict) -> dict:
         "recall": ids.recall,
         "missed_ids": _join(ids.missed),
         "hallucinated_ids": _join(ids.hallucinated),
-        "text_hallucinated_ids": _join(dict.fromkeys(in_text)),
+        "other_ids_in_text": _join(dict.fromkeys(in_text)),
         "severity_agree": agree,
         "severity_compared": compared,
         "cards_llm": sum(1 for c in run["cards"] if c.get("generated_by") == "llm"),
@@ -104,7 +104,7 @@ def summary_row(group: str, rows: list[dict]) -> dict:
     return {
         "group": group,
         **totals,
-        "text_hallucinated": sum(len(r["text_hallucinated_ids"].split()) for r in rows),
+        "other_ids_in_text": sum(len(r["other_ids_in_text"].split()) for r in rows),
         "severity_agreement": _ratio(sum(r["severity_agree"] for r in rows), sum(r["severity_compared"] for r in rows)),
         "extraction_precision": _ratio(pkg_tp, pkg_tp + sum(r["pkg_fp"] for r in rows)),
         "extraction_recall": _ratio(pkg_tp, pkg_tp + sum(r["pkg_fn"] for r in rows)),

@@ -143,7 +143,7 @@ def test_score_run_counts_ids_extraction_severity_and_text_hallucinations():
     row = run_eval.score_run(label, expected, run_with(cards, extraction))
     assert (row["expected"], row["reported"], row["tp"], row["missed"], row["hallucinated"]) == (2, 1, 1, 1, 0)
     assert row["missed_ids"] == "CVE-2021-45046"
-    assert row["text_hallucinated_ids"] == "CVE-2017-5638"
+    assert row["other_ids_in_text"] == "CVE-2017-5638"
     assert row["extraction_exact"] is True and row["pkg_tp"] == 2
     assert (row["severity_agree"], row["severity_compared"]) == (1, 1)
     assert row["cards_llm"] == 1 and row["guardrail_events"] == 2

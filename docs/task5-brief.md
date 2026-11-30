@@ -68,7 +68,7 @@ A reported vulnerability matches an expected one if any ID or alias is shared (`
 | Precision | correct reported vulnerabilities / reported (micro-average over inputs) |
 | Recall | expected vulnerabilities reported / expected; the rest are **missed** |
 | Hallucinated | reported vulnerabilities not in the expected answer (pipeline cards and baseline IDs alike) |
-| Text hallucinations | IDs written inside the card text that are not expected (what the Task 3 guardrail should stop) |
+| Other IDs in text | IDs written inside the card text that are not expected. Check each by hand: NVD descriptions quote related CVEs ("similar to CVE-…"), which Task 3 allows; an ID the model made up would be a real hallucination |
 | Non-existent IDs | baseline only, `--check-exists`: wrong IDs that NVD/OSV do not know at all |
 | Extraction accuracy | Task 1 packages vs labels (ecosystem + normalised name + version), per `extraction_method` |
 | Severity agreement | severity on correct answers vs the NVD-based rating in `expected.json` |
