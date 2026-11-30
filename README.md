@@ -105,3 +105,32 @@ tests; answers that depend on the date (such as the recommended Log4j upgrade) m
 
 The component was built test-first (Red → Green → Refactor); the commit history on the
 `brian` branch shows each failing test before the code that made it pass.
+
+---
+
+## Task 5 – Evaluation
+
+Measures the whole pipeline on 33 labelled inputs and compares it with Llama 3.1 8B answering from memory
+(no retrieval): precision, recall, missed and hallucinated vulnerability IDs, overall and per input type.
+
+- Code and data: [`tests/eval_set/`](tests/eval_set/)
+- Design: [`docs/task5-brief.md`](docs/task5-brief.md) · Prompt log: [`docs/prompt-log-task5.md`](docs/prompt-log-task5.md)
+- Results: [`tests/eval_set/results/`](tests/eval_set/results/) (CSVs and charts for the report and slides)
+
+### Running it
+
+Needs Tasks 1–3 on the same branch, Ollama with `llama3.1:8b`, and `matplotlib` for the charts
+(`pip install matplotlib`). Run from the project folder:
+
+```bash
+python tests/eval_set/build_expected.py --diff   # optional: have the databases changed since expected.json?
+python tests/eval_set/run_eval.py                # pipeline: extract -> retrieve -> report (in-process)
+python tests/eval_set/run_eval.py --api http://localhost:8000   # same, through Task 4's POST /analyze
+python tests/eval_set/baseline.py --check-exists # Llama 3.1 8B alone, and which wrong IDs do not exist
+python tests/eval_set/make_charts.py             # PNG charts from the two summary CSVs
+```
+
+- The first run fills Task 2's cache (slow without an `NVD_API_KEY`); later runs use the cache.
+- On macOS with the python.org installer, run "Install Certificates.command" once (or set `SSL_CERT_FILE` to
+  `certifi`'s bundle), otherwise EasyOCR cannot download its models and every screenshot reads as empty.
+- `python -m pytest` includes the Task 5 unit tests (no network or Ollama needed).
