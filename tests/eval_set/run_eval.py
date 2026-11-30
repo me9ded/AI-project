@@ -171,43 +171,80 @@ def print_table(summary: list[dict], title: str) -> None:
               f"{row['missed']:>8}{row['hallucinated']:>9}{_fmt(row.get('severity_agreement')):>11}")
 
 
-def select(labels: list[dict], only: list[str] | None) -> list[dict]:
-    return [label for label in labels if not only or label["id"] in only]
+def select(labels: list[dict], only: list[str] | None = None, shard: str | None = None) -> list[dict]:
+    """The inputs to run: `only` keeps the given IDs; `shard` "K/N" keeps every N-th input starting at K
+    (1-based), so N parallel jobs (GitHub Actions matrix) together run every input exactly once."""
+    chosen = [label for label in labels if not only or label["id"] in only]
+    if shard:
+        k, n = (int(part) for part in shard.split("/"))
+        if not 1 <= k <= n:
+            raise ValueError(f"--shard must be K/N with 1 <= K <= N, got {shard!r}")
+        chosen = chosen[k - 1::n]
+    return chosen
+
+
+def load_runs(paths: list[Path], name: str) -> dict[str, dict]:
+    """Merge the saved runs of several jobs (`name` = pipeline_runs.json or baseline_runs.json in each folder)."""
+    runs: dict[str, dict] = {}
+    for path in paths:
+        if not (path / name).exists():   # a job that failed before its first input
+            print(f"warning: no {name} in {path}, skipped")
+            continue
+        data = json.loads((path / name).read_text(encoding="utf-8"))
+        runs.update(data.get("runs", data))
+    return runs
+
+
+def print_row(row: dict) -> None:
+    print(f"{row['input_id']} {row['type']:<12} expected {row['expected']:>3}  reported {row['reported']:>3}  "
+          f"missed {row['missed']:>3}  hallucinated {row['hallucinated']}  "
+          f"{row['seconds']:>6.1f}s {row['error']}", flush=True)
+
+
+def write_results(labels: list[dict], runs: dict[str, dict], out: Path) -> list[dict]:
+    """Score every run (in label order) and write the pipeline CSVs and runs. Returns the summary rows."""
+    expected = load_expected()
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [score_run(label, expected[label["id"]], runs[label["id"]]) for label in labels if label["id"] in runs]
+    summary = summary_rows(rows)
+    write_csv(out / "pipeline_per_input.csv", rows, ROW_FIELDS)
+    write_csv(out / "pipeline_summary.csv", summary, SUMMARY_FIELDS)
+    write_csv(out / "extraction_by_method.csv", method_rows(rows))
+    ordered = {label["id"]: runs[label["id"]] for label in labels if label["id"] in runs}
+    (out / "pipeline_runs.json").write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+    return summary
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--api", metavar="URL", help="call Task 4's POST /analyze instead of running in-process")
     parser.add_argument("--only", nargs="+", metavar="ID", help="input IDs to run, e.g. e01 e09")
+    parser.add_argument("--shard", metavar="K/N", help="run only part K of N (parallel CI jobs)")
+    parser.add_argument("--rescore", nargs="+", type=Path, metavar="DIR",
+                        help="run nothing: score the pipeline_runs.json saved in these folders (e.g. CI shards)")
     parser.add_argument("--graph", action="store_true", help="build reports through Neo4j (in-process mode)")
     parser.add_argument("--max-llm", type=int, default=None, help="override REPORT_MAX_LLM")
     parser.add_argument("--out", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
-    from tests.eval_set.pipeline import run_api, run_inprocess
+    labels = load_labels()
+    if args.rescore:
+        runs = load_runs(args.rescore, "pipeline_runs.json")
+    else:
+        from tests.eval_set.pipeline import run_api, run_inprocess
 
-    expected = load_expected()
-    labels = select(load_labels(), args.only)
-    args.out.mkdir(parents=True, exist_ok=True)
+        expected = load_expected()
+        runs = {}
+        for label in select(labels, args.only, args.shard):
+            if args.api:
+                run = run_api(label, args.api)
+            else:
+                run = run_inprocess(label, use_graph=args.graph, max_llm=args.max_llm)
+            runs[label["id"]] = run
+            print_row(score_run(label, expected[label["id"]], run))
+            write_results(labels, runs, args.out)   # after every input: a timed-out CI job keeps its work
 
-    rows, runs = [], {}
-    for label in labels:
-        if args.api:
-            run = run_api(label, args.api)
-        else:
-            run = run_inprocess(label, use_graph=args.graph, max_llm=args.max_llm)
-        runs[label["id"]] = run
-        row = score_run(label, expected[label["id"]], run)
-        rows.append(row)
-        print(f"{row['input_id']} {row['type']:<12} expected {row['expected']:>3}  reported {row['reported']:>3}  "
-              f"missed {row['missed']:>3}  hallucinated {row['hallucinated']}  "
-              f"{row['seconds']:>6.1f}s {row['error']}", flush=True)
-
-    summary = summary_rows(rows)
-    write_csv(args.out / "pipeline_per_input.csv", rows, ROW_FIELDS)
-    write_csv(args.out / "pipeline_summary.csv", summary, SUMMARY_FIELDS)
-    write_csv(args.out / "extraction_by_method.csv", method_rows(rows))
-    (args.out / "pipeline_runs.json").write_text(json.dumps(runs, indent=2) + "\n", encoding="utf-8")
+    summary = write_results(labels, runs, args.out)
     print_table(summary, "Pipeline (with retrieval)")
     print(f"\nWrote {args.out}")
     return 0

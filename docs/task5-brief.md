@@ -23,6 +23,8 @@ report and the demo (proposal Table 8, 7:30–9:00).
 | `tests/eval_set/make_charts.py` | Bar charts for the report and slides |
 | `tests/eval_set/make_screenshots.py` | Renders 3 text inputs as screenshots |
 | `tests/eval_set/results/` | CSVs, charts and the raw runs (JSON) |
+| `tests/eval_set/ci_summary.py` | Markdown summary table for the GitHub Actions run page |
+| `.github/workflows/eval.yml`, `.github/actions/eval-setup/` | The evaluation on GitHub Actions (section 3) |
 | `tests/unit/test_eval_metrics.py`, `test_eval_set.py` | Unit tests, no network or Ollama |
 
 ## 3. How the pipeline is called
@@ -35,6 +37,10 @@ report and the demo (proposal Table 8, 7:30–9:00).
   only `run_api()` has to change.
 - The teammates' modules are imported inside functions, so the `mohamed` branch does not contain their code.
   To run the evaluation, use a branch or worktree that has Tasks 1–3 merged.
+- **GitHub Actions:** `eval.yml` (manual run, or a pushed `eval-*` tag) merges the task branches that are not
+  on `main` yet, warms Task 2's cache once, runs the inputs as 6 parallel parts (`--shard K/6`), then combines
+  the saved runs (`--rescore`) into the same CSVs and charts. Each part saves after every input, so a timed-out
+  part still counts the inputs it finished; the summary says how many inputs are missing.
 
 ## 4. Evaluation set (33 inputs)
 | Type | n | Inputs |

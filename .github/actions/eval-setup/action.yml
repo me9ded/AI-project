@@ -1,0 +1,72 @@
+name: Task 5 evaluation setup
+description: >
+  Merge the task branches that are not on main yet, install Python 3.12 and the project dependencies
+  (CPU-only PyTorch for EasyOCR) and, if asked, start Ollama with the model pulled.
+
+inputs:
+  merge-branches:
+    description: Space-separated branches to merge before running (e.g. "nibir fouzi"); missing ones are skipped
+    default: ""
+  ollama-model:
+    description: Ollama model to pull and serve; empty = do not start Ollama
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Merge task branches that are not on main yet
+      shell: bash
+      env:
+        BRANCHES: ${{ inputs.merge-branches }}
+      run: |
+        git config user.name "eval-bot"
+        git config user.email "eval-bot@users.noreply.github.com"
+        # Every task appends its own section to these files: keep both sides instead of failing.
+        printf 'README.md merge=union\nrequirements.txt merge=union\n.env.example merge=union\n' >> .git/info/attributes
+        for branch in $BRANCHES; do
+          if git rev-parse --verify --quiet "origin/$branch" > /dev/null; then
+            git merge --no-edit "origin/$branch"
+          else
+            echo "::notice::Branch $branch not found (already merged and deleted?), skipped"
+          fi
+        done
+        git log --oneline -5
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        # The default Linux PyTorch wheel bundles CUDA (several GB); runners have no GPU.
+        python -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+        python -m pip install -r requirements.txt matplotlib
+
+    - name: Cache EasyOCR models
+      uses: actions/cache@v4
+      with:
+        path: ~/.EasyOCR
+        key: easyocr-models-v1
+
+    - name: Cache the Ollama model
+      if: inputs.ollama-model != ''
+      uses: actions/cache@v4
+      with:
+        path: ~/.ollama/models
+        key: ollama-${{ inputs.ollama-model }}
+
+    - name: Start Ollama
+      if: inputs.ollama-model != ''
+      shell: bash
+      env:
+        MODEL: ${{ inputs.ollama-model }}
+      run: |
+        curl -fsSL https://ollama.com/install.sh | sh
+        # The installer starts a system service with its own model folder; run it as the runner user
+        # instead, so the model cache above is used.
+        sudo systemctl stop ollama || true
+        OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+        for _ in $(seq 1 30); do curl -sf http://localhost:11434/api/version > /dev/null && break; sleep 1; done
+        ollama pull "$MODEL"

@@ -133,49 +133,70 @@ def nonexistent(ids: list[str], service) -> list[str]:
     return missing
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only", nargs="+", metavar="ID")
-    parser.add_argument("--check-exists", action="store_true", help="look up every wrong ID in NVD/OSV")
-    parser.add_argument("--out", type=Path, default=RESULTS_DIR)
-    args = parser.parse_args(argv)
+def baseline_row(label: dict, expected: list[dict], run: dict) -> dict:
+    from tests.eval_set.run_eval import score_run
 
-    from tests.eval_set.run_eval import print_table, score_run, select, summary_row, write_csv
+    row = score_run(label, expected, run)
+    row["nonexistent_ids"] = " ".join(run.get("nonexistent_ids") or [])
+    row["invalid_ids"] = " | ".join(run["invalid_ids"])
+    return row
+
+
+def write_results(labels: list[dict], runs: dict[str, dict], out: Path, model: str) -> list[dict]:
+    """Score every run (in label order) and write the baseline CSVs and runs. Returns the summary rows."""
     from tests.eval_set.dataset import INPUT_TYPES
-
-    service = None
-    if args.check_exists:
-        from src.retrieval import default_service
-        service = default_service()
+    from tests.eval_set.run_eval import summary_row, write_csv
 
     expected = load_expected()
-    labels = select(load_labels(), args.only)
-    args.out.mkdir(parents=True, exist_ok=True)
-
-    rows, runs = [], {}
-    for label in labels:
-        run = run_baseline(label)
-        runs[label["id"]] = run
-        row = score_run(label, expected[label["id"]], run)
-        wrong = row["hallucinated_ids"].split()
-        row["nonexistent_ids"] = " ".join(nonexistent(wrong, service)) if service else ""
-        row["invalid_ids"] = " | ".join(run["invalid_ids"])
-        rows.append(row)
-        print(f"{row['input_id']} {row['type']:<12} expected {row['expected']:>3}  reported {row['reported']:>3}  "
-              f"missed {row['missed']:>3}  hallucinated {row['hallucinated']:>2}  "
-              f"{row['seconds']:>6.1f}s {row['error']}", flush=True)
-
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [baseline_row(label, expected[label["id"]], runs[label["id"]]) for label in labels if label["id"] in runs]
     summary = []
     for group, members in [("overall", rows)] + [(t, [r for r in rows if r["type"] == t]) for t in INPUT_TYPES]:
         if members:
             summary.append({**summary_row(group, members),
                             "nonexistent": sum(len(r["nonexistent_ids"].split()) for r in members)})
-    write_csv(args.out / "baseline_per_input.csv", rows, BASELINE_FIELDS)
-    write_csv(args.out / "baseline_summary.csv", summary, BASELINE_SUMMARY_FIELDS)
-    (args.out / "baseline_runs.json").write_text(
-        json.dumps({"model": os.environ.get("OLLAMA_MODEL") or DEFAULT_MODEL, "prompt": PROMPT_VERSION,
-                    "runs": runs}, indent=2) + "\n", encoding="utf-8")
-    print_table(summary, f"Baseline ({os.environ.get('OLLAMA_MODEL') or DEFAULT_MODEL}, no retrieval)")
+    write_csv(out / "baseline_per_input.csv", rows, BASELINE_FIELDS)
+    write_csv(out / "baseline_summary.csv", summary, BASELINE_SUMMARY_FIELDS)
+    ordered = {label["id"]: runs[label["id"]] for label in labels if label["id"] in runs}
+    (out / "baseline_runs.json").write_text(
+        json.dumps({"model": model, "prompt": PROMPT_VERSION, "runs": ordered}, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", nargs="+", metavar="ID")
+    parser.add_argument("--shard", metavar="K/N", help="run only part K of N (parallel CI jobs)")
+    parser.add_argument("--rescore", nargs="+", type=Path, metavar="DIR",
+                        help="run nothing: score the baseline_runs.json saved in these folders (e.g. CI shards)")
+    parser.add_argument("--check-exists", action="store_true", help="look up every wrong ID in NVD/OSV")
+    parser.add_argument("--out", type=Path, default=RESULTS_DIR)
+    args = parser.parse_args(argv)
+
+    from tests.eval_set.run_eval import load_runs, print_row, print_table, select
+
+    model = os.environ.get("OLLAMA_MODEL") or DEFAULT_MODEL
+    labels = load_labels()
+    if args.rescore:
+        runs = load_runs(args.rescore, "baseline_runs.json")
+    else:
+        service = None
+        if args.check_exists:
+            from src.retrieval import default_service
+            service = default_service()
+        expected = load_expected()
+        runs = {}
+        for label in select(labels, args.only, args.shard):
+            run = run_baseline(label)
+            if service is not None:
+                wrong = baseline_row(label, expected[label["id"]], run)["hallucinated_ids"].split()
+                run["nonexistent_ids"] = nonexistent(wrong, service)
+            runs[label["id"]] = run
+            print_row(baseline_row(label, expected[label["id"]], run))
+            write_results(labels, runs, args.out, model)   # after every input: a timed-out CI job keeps its work
+
+    summary = write_results(labels, runs, args.out, model)
+    print_table(summary, f"Baseline ({model}, no retrieval)")
     print(f"\nWrote {args.out}")
     return 0
 

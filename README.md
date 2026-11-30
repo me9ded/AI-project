@@ -134,3 +134,23 @@ python tests/eval_set/make_charts.py             # PNG charts from the two summa
 - On macOS with the python.org installer, run "Install Certificates.command" once (or set `SSL_CERT_FILE` to
   `certifi`'s bundle), otherwise EasyOCR cannot download its models and every screenshot reads as empty.
 - `python -m pytest` includes the Task 5 unit tests (no network or Ollama needed).
+
+### Running it on GitHub Actions
+
+[`.github/workflows/eval.yml`](.github/workflows/eval.yml) runs the same evaluation on GitHub's runners, so no
+laptop has to stay on for two hours. Start it with **Actions → Task 5 evaluation → Run workflow** (the button
+appears once the file is on `main`), or from any branch with a tag:
+
+```bash
+git tag eval-2026-12-07 && git push origin eval-2026-12-07
+```
+
+- Jobs: unit tests and cache warm-up (also runs `build_expected.py --diff`) → 6 parallel parts
+  (`--shard K/6`, pipeline then baseline) → one job that combines them (`--rescore`), draws the charts and
+  shows the summary table on the run page. Download the **eval-results** artifact to get the CSVs and PNGs.
+- Runners have no GPU: about a minute per report card, so the whole run takes about 1.5–2 hours.
+- Until Tasks 1 and 3 are on `main`, the workflow merges the `nibir` and `fouzi` branches first
+  (the `merge-branches` input; branches that no longer exist are skipped).
+- Optional: add the repository secret `NVD_API_KEY` (Settings → Secrets and variables → Actions).
+- To combine part-runs by hand: `python tests/eval_set/run_eval.py --rescore part1/ part2/ ...`
+  (same for `baseline.py`).

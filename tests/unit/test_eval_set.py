@@ -202,3 +202,41 @@ def test_baseline_gives_screenshots_their_source_text():
 def test_baseline_bad_json_is_an_error_not_a_crash():
     run = baseline.run_baseline(BY_ID["e01"], chat=lambda m, s: "not json")
     assert run["cards"] == [] and run["error"].startswith("JSONDecodeError")
+
+
+# --- shards and rescoring (GitHub Actions runs the set as parallel jobs) --------------------
+
+def test_shards_cover_every_input_exactly_once():
+    parts = [run_eval.select(LABELS, shard=f"{k}/6") for k in range(1, 7)]
+    ids = [label["id"] for part in parts for label in part]
+    assert sorted(ids) == sorted(BY_ID) and len(ids) == len(set(ids))
+    assert all(parts)
+
+
+def test_shard_must_be_k_of_n():
+    with pytest.raises(ValueError):
+        run_eval.select(LABELS, shard="0/6")
+
+
+def test_rescoring_two_shards_gives_the_same_results_as_one_run(tmp_path):
+    runs = {label["id"]: run_with([]) for label in LABELS}
+    run_eval.write_results(LABELS, runs, tmp_path / "all")
+    for k in (1, 2):
+        part = {label["id"]: runs[label["id"]] for label in run_eval.select(LABELS, shard=f"{k}/2")}
+        run_eval.write_results(LABELS, part, tmp_path / f"shard-{k}")
+    merged = run_eval.load_runs([tmp_path / "shard-1", tmp_path / "shard-2"], "pipeline_runs.json")
+    run_eval.write_results(LABELS, merged, tmp_path / "merged")
+    for name in ("pipeline_per_input.csv", "pipeline_summary.csv"):
+        assert (tmp_path / "merged" / name).read_text() == (tmp_path / "all" / name).read_text()
+
+
+def test_baseline_rescore_keeps_the_existence_check(tmp_path):
+    run = baseline.run_baseline(
+        BY_ID["e28"], chat=lambda m, s: '{"vulnerabilities": [{"id": "CVE-2099-0001", "severity": "HIGH"}]}')
+    run["nonexistent_ids"] = ["CVE-2099-0001"]
+    baseline.write_results(LABELS, {"e28": run}, tmp_path / "s1", "test-model")
+    runs = run_eval.load_runs([tmp_path / "s1"], "baseline_runs.json")
+    baseline.write_results(LABELS, runs, tmp_path / "merged", "test-model")
+    with (tmp_path / "merged" / "baseline_per_input.csv").open() as handle:
+        row = next(csv.DictReader(handle))
+    assert row["nonexistent_ids"] == "CVE-2099-0001" and row["hallucinated"] == "1"
