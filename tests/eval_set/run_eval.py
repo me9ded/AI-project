@@ -157,7 +157,7 @@ def _fmt(value) -> str:
 def write_csv(path: Path, rows: list[dict], fields: list[str] | None = None) -> None:
     fields = fields or (list(rows[0]) if rows else [])
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({key: _fmt(row.get(key)) for key in fields})
