@@ -1,0 +1,1 @@
+Hi team, the config loader in the reporting tool still uses PyYAML version 5.3 and calls yaml.load() on files uploaded by customers. Is that a problem?

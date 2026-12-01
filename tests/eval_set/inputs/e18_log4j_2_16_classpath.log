@@ -1,0 +1,5 @@
+2022-01-04 09:12:44,503 INFO  [main] o.a.c.startup.Catalina - Server startup in [4182] milliseconds
+2022-01-04 09:12:44,511 INFO  [main] c.e.billing.App - Classpath: /opt/billing/lib/log4j-core-2.16.0.jar:/opt/billing/lib/log4j-api-2.16.0.jar:/opt/billing/lib/slf4j-api-1.7.32.jar
+2022-01-04 09:13:02,977 ERROR [pool-2-thread-1] c.e.billing.InvoiceJob - Stack overflow while resolving ${${::-${::-$}}}
+java.lang.StackOverflowError
+	at org.apache.logging.log4j.core.lookup.StrSubstitutor.substitute(StrSubstitutor.java:1083)

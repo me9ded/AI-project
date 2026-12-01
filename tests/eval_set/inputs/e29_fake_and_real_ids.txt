@@ -1,0 +1,1 @@
+Pentest summary: confirmed CVE-2021-44228 on the login page. The report also lists GHSA-2222-3333-4444 and PYSEC-2099-1, which we could not find anywhere.

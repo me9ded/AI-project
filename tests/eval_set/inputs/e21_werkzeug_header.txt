@@ -1,0 +1,6 @@
+$ curl -I http://staging.internal.example:5000/
+HTTP/1.0 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1822
+Server: Werkzeug/0.14.1 Python/3.6.9
+Date: Mon, 23 Nov 2026 15:02:11 GMT

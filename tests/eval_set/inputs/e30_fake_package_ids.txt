@@ -1,0 +1,1 @@
+Scanner says: superfastjson==9.9.9 is affected by CVE-2098-12345. No other findings.
