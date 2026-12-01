@@ -8,8 +8,9 @@ Cypher runs in tests/integration/test_graph_live.py against Neo4j Desktop or Aur
 import pytest
 
 from src.graph import GraphUnavailable, connect, graph_contexts
+import src.graph as graph_module
 from src.graph.loader import (
-    LOAD_QUERY, UNKNOWN_VERSION, ensure_schema, load_result, package_key, record_params,
+    CLEAR_QUERY, LOAD_QUERY, UNKNOWN_VERSION, ensure_schema, load_result, package_key, record_params,
     schema_statements, version_key,
 )
 from src.graph.queries import CONTEXT_QUERY, contexts_from_records, fetch_contexts, sort_most_severe_first
@@ -37,8 +38,22 @@ class FakeGraph:
         self.has_version, self.affected, self.fixed_in = set(), {}, set()
         self.statements = []
 
+    def execute_write(self, work):
+        """Like neo4j's Session.execute_write: the work gets a transaction (here, the graph itself)."""
+        self.transactions = getattr(self, "transactions", 0) + 1
+        return work(self)
+
     def run(self, query, parameters=None):
         self.statements.append(query)
+        if query == CLEAR_QUERY:
+            for vid in parameters["ids"]:
+                if vid in self.vulns:
+                    self.cwes[vid], self.sources[vid] = set(), set()
+                    self.aliases.pop(vid, None)
+            for pkg in parameters["packages"]:
+                self.fixed_in = {(v, k) for (v, k) in self.fixed_in
+                                 if not (v == pkg["id"] and (pkg["package_key"], k) in self.has_version)}
+            return _Result([])
         if query == LOAD_QUERY:
             for r in parameters["records"]:
                 self._load(r)
@@ -141,10 +156,48 @@ def test_record_without_package_has_no_package_or_version():
     assert params["package_key"] is None and params["version_key"] is None and params["fixed"] == []
 
 
-def test_load_sends_one_query_for_all_records():
+@pytest.fixture(autouse=True)
+def fresh_schema_memory():
+    graph_module._schema_ready.clear()
+    yield
+    graph_module._schema_ready.clear()
+
+
+def test_load_sends_two_queries_for_all_records():
     graph = FakeGraph()
     assert load_result(load_retrieval("log4shell"), graph) == 8
-    assert graph.statements == [LOAD_QUERY]
+    assert graph.statements == [CLEAR_QUERY, LOAD_QUERY]
+
+
+def test_a_new_load_replaces_old_facts_instead_of_piling_up():
+    """Review by Amine (PR #4): sources, CWEs, aliases and fixes from an older run must not stay."""
+    graph = FakeGraph()
+    load_result(result_of(record(sources=["https://old.example/a"], cwes=["CWE-1"], aliases=["GHSA-2222-3333-4444"],
+                                 fixed_versions=["9.0.0"])), graph)
+    fresh = result_of(record())
+    load_result(fresh, graph)
+    context = fetch_contexts(fresh, graph)[0][0]
+    assert context.sources == ["https://nvd.nist.gov/vuln/detail/CVE-2021-44228"]
+    assert context.cwes == ["CWE-502"] and context.aliases == ["GHSA-jfh8-c2jp-5v3q"]
+    assert "9.0.0" not in context.fixed_versions
+    assert context == contexts_from_records(fresh)[0]
+
+
+def test_reloading_one_package_keeps_the_other_packages_fixes():
+    graph = FakeGraph()
+    api = record(package_name="org.apache.logging.log4j:log4j-api", fixed_versions=["9.9.9"])
+    load_result(result_of(record(), api), graph)
+    load_result(result_of(record()), graph)             # a later request about log4j-core only
+    contexts, _ = fetch_contexts(result_of(api), graph)
+    assert contexts[0].fixed_versions == ["9.9.9"]
+
+
+def test_same_package_name_in_two_ecosystems_gets_no_package_wide_upgrade():
+    """Review by Amine (PR #4): Task 2 keys recommended_upgrades by name only."""
+    pypi = record(package_name="shared-name", ecosystem="PyPI", fixed_versions=["1.0.1"], installed_version="1.0.0")
+    npm = record(package_name="shared-name", ecosystem="npm", fixed_versions=["2.0.1"], installed_version="2.0.0")
+    contexts = contexts_from_records(result_of(pypi, npm, upgrades={"shared-name": "2.0.1"}))
+    assert all(c.recommended_upgrade is None for c in contexts)
 
 
 def test_load_skips_the_query_for_an_empty_result():
@@ -164,6 +217,10 @@ def test_loading_twice_changes_nothing():
 
 def test_load_query_uses_merge_not_create():
     assert "CREATE" not in LOAD_QUERY and LOAD_QUERY.count("MERGE") >= 10
+
+
+def test_query_has_no_order_by_because_python_sorts():
+    assert "ORDER BY" not in CONTEXT_QUERY
 
 
 # --- retrieval query -------------------------------------------------------------
@@ -290,7 +347,28 @@ def test_graph_contexts_creates_schema_loads_and_queries():
     contexts, warnings = graph_contexts(load_retrieval("log4shell"), driver=FakeDriver(graph), env={})
     assert len(contexts) == 8 and warnings == []
     assert graph.statements[:6] == schema_statements()
-    assert graph.statements[6:] == [LOAD_QUERY, CONTEXT_QUERY]
+    assert graph.statements[6:] == [CLEAR_QUERY, LOAD_QUERY, CONTEXT_QUERY]
+    assert graph.transactions == 1                       # load and read in one write transaction
+
+
+def test_schema_is_created_once_not_on_every_request():
+    graph = FakeGraph()
+    driver = FakeDriver(graph)
+    graph_contexts(load_retrieval("jinja2"), driver=driver, env={"NEO4J_URI": "bolt://x"})
+    graph.statements.clear()
+    graph_contexts(load_retrieval("jinja2"), driver=driver, env={"NEO4J_URI": "bolt://x"})
+    assert graph.statements == [CLEAR_QUERY, LOAD_QUERY, CONTEXT_QUERY]
+
+
+def test_no_admin_rights_for_constraints_is_a_warning_not_a_failure():
+    class NoAdmin(FakeGraph):
+        def run(self, query, parameters=None):
+            if query.startswith("CREATE CONSTRAINT"):
+                raise PermissionError("not allowed")
+            return super().run(query, parameters)
+
+    contexts, warnings = graph_contexts(load_retrieval("jinja2"), driver=FakeDriver(NoAdmin()), env={})
+    assert len(contexts) == 6 and "constraint" in warnings[0]
 
 
 def test_graph_contexts_uses_the_configured_database():
@@ -302,6 +380,8 @@ def test_graph_contexts_uses_the_configured_database():
 def test_a_failing_query_becomes_graph_unavailable():
     class Broken(FakeGraph):
         def run(self, query, parameters=None):
+            if query.startswith("CREATE CONSTRAINT"):
+                return _Result([])
             raise RuntimeError("boom")
 
     with pytest.raises(GraphUnavailable, match="boom"):

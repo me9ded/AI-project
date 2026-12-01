@@ -23,7 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.analysis import build_report  # noqa: E402
-from src.analysis.report import ollama_chat  # noqa: E402
+from src.analysis.report import make_ollama_chat  # noqa: E402
 from src.retrieval.vulnerability_models import RetrievalResult  # noqa: E402
 
 FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "t3"
@@ -66,7 +66,8 @@ def main() -> None:
 
     data = json.loads((FIXTURES / f"retrieval_{args.input}.json").read_text(encoding="utf-8"))
     result = RetrievalResult.model_validate(data)
-    chat = hallucinate_once(ollama_chat) if args.guardrail_demo else ollama_chat
+    base_chat = make_ollama_chat()
+    chat = hallucinate_once(base_chat) if args.guardrail_demo else base_chat
     options = {"cache": None} if args.guardrail_demo else {}   # the demo must really call the model
     report = build_report(result, use_graph=not args.no_graph, chat=chat, max_llm=args.max_llm, **options)
 

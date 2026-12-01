@@ -167,8 +167,9 @@ failure gives the template card.
 1. `cve_id` must be the vulnerability that was asked about.
 2. Any CVE, GHSA or PYSEC ID in the text must be that vulnerability, one of its aliases, or named in its summary.
 3. Citations that are not sources are removed; a link in the text that is not a source fails the check.
-4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version,
-   and every version in the explanation or impact must be written in the summary.
+4. Every version in the mitigation must be a real upgrade (a fixed version above the installed one, or the
+   recommended upgrade), and every version in the explanation or impact must be written in the summary.
+   Standards and scores such as "CVSS 3.1", "TLS 1.2" or "9.8" are not counted as versions.
 
 ### Demo (proposal 4.3, step 3)
 
@@ -186,7 +187,7 @@ the answers are cached.
 
 ```
 python -m pytest                                          # unit tests: no Neo4j, Ollama or network
-python -m pytest -m live tests/integration/test_graph_live.py   # real Neo4j round trip and one real report
+python -m pytest -m live tests/integration/test_graph_live.py   # real Neo4j round trip, replacement and one real report
 ```
 
 The unit tests use an in-memory graph that answers the same queries, and a fake model that reads the CONTEXT

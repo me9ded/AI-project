@@ -141,15 +141,56 @@ def test_only_the_most_severe_go_to_the_model(contexts):
     report = generate_report(contexts, chat=model, max_llm=3)
     assert len(model.calls) == 3
     assert [c.generated_by for c in report.cards] == ["llm"] * 3 + ["template"] * 5
-    assert report.warnings == ["Only the 3 most severe vulnerabilities were explained by the AI; the other 5 "
-                               "use the template text built from the sources."]
+    assert report.warnings == ["The AI explained 3 of 8 vulnerabilities; the other 5 use the template text built "
+                               "from the sources."]
+
+
+def test_warning_counts_cards_that_fell_back_to_the_template(contexts):
+    """Review by Amine (PR #4): the count must be what really happened, not the limit."""
+    report = generate_report(contexts[:3], chat=FakeModel(script=[bad_answer(), bad_answer()]), max_llm=3)
+    assert report.warnings == ["The AI explained 2 of 3 vulnerabilities; the other one uses the template text "
+                               "built from the sources."]
+
+
+def test_negative_max_llm_is_treated_as_zero(contexts):
+    model = FakeModel()
+    report = generate_report(contexts, chat=model, max_llm=-1)
+    assert model.calls == [] and "turned off" in report.warnings[0]
+
+
+def test_a_bug_in_our_code_does_not_turn_the_ai_off(contexts, monkeypatch):
+    """Review by Amine (PR #4): only a failed model call means Ollama is down."""
+    import src.analysis.report as report_module
+
+    real = report_module.check_finding
+    calls = {"n": 0}
+
+    def flaky(finding, context):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise KeyError("boom")
+        return real(finding, context)
+
+    monkeypatch.setattr(report_module, "check_finding", flaky)
+    report = generate_report(contexts[:3], chat=FakeModel(), max_llm=3)
+    assert [c.generated_by for c in report.cards] == ["template", "llm", "llm"]
+    assert report.warnings[0].startswith("Internal error while explaining CVE-2021-44228 (KeyError")
+    assert not any("Ollama" in w for w in report.warnings)
+
+
+def test_rejection_before_ollama_fails_is_still_logged(contexts):
+    """Review by Amine (PR #4): attempt 1 was rejected, then the retry could not reach the model."""
+    model = FakeModel(script=[bad_answer(), LlmUnavailable("ConnectError")])
+    report = generate_report(contexts[:2], chat=model, max_llm=5)
+    assert [(e.vuln_id, e.attempt, e.action) for e in report.guardrail_log] == [("CVE-2021-44228", 1, "retry")]
+    assert "Ollama is not available" in report.warnings[0]
 
 
 def test_warning_wording_for_one():
     contexts = contexts_from_records(load_retrieval("log4shell"))[:2]
     report = generate_report(contexts, chat=FakeModel(), max_llm=1)
-    assert report.warnings == ["Only the most severe vulnerability was explained by the AI; the other one uses the "
-                               "template text built from the sources."]
+    assert report.warnings == ["The AI explained 1 of 2 vulnerabilities; the other one uses the template text "
+                               "built from the sources."]
 
 
 def test_max_llm_zero_never_calls_the_model(contexts):

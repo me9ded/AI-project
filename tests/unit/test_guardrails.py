@@ -92,6 +92,13 @@ def test_no_valid_citation_left_uses_the_context_sources(log4shell):
     assert cleaned.citations == log4shell.sources == [NVD, OSV, KEV]
 
 
+@pytest.mark.parametrize("variant", [NVD + "/", NVD.replace("https://", "http://"), NVD.replace("nvd.nist.gov", "NVD.nist.gov")])
+def test_small_url_differences_still_match_the_source(log4shell, variant):
+    """Review by Amine (PR #4): a trailing slash or http vs https is the same link."""
+    cleaned, problems = check_finding(good(citations=[variant], impact=f"See {variant} for details."), log4shell)
+    assert problems == [] and cleaned.citations == [NVD]   # shown exactly as the source has it
+
+
 def test_citation_with_a_trailing_full_stop_still_matches(log4shell):
     cleaned, _ = check_finding(good(citations=[NVD + "."]), log4shell)
     assert cleaned.citations == [NVD]
@@ -112,12 +119,38 @@ def test_source_url_in_the_text_is_allowed(log4shell):
 
 def test_invented_version_in_the_mitigation_is_rejected(log4shell):
     _, problems = check_finding(good(mitigation="Upgrade log4j-core to 2.16.1."), log4shell)
-    assert problems == ["mitigation mentions version 2.16.1, which is not a fixed version in the context"]
+    assert problems == ["mitigation mentions version 2.16.1, which is not an upgrade from the installed version "
+                        "listed in the context"]
 
 
-@pytest.mark.parametrize("version", ["2.25.4", "2.15.0", "2.12.2", "2.14.1", "v2.15.0"])
-def test_fixed_recommended_and_installed_versions_are_allowed(log4shell, version):
-    _, problems = check_finding(good(mitigation=f"You run 2.14.1; upgrade log4j-core to {version}."), log4shell)
+@pytest.mark.parametrize("version", ["2.25.4", "2.15.0", "v2.15.0"])
+def test_real_upgrades_are_allowed(log4shell, version):
+    _, problems = check_finding(good(mitigation=f"Upgrade log4j-core to {version} or later."), log4shell)
+    assert problems == []
+
+
+@pytest.mark.parametrize("version", ["2.14.1", "2.3.1", "2.12.2"])
+def test_installed_version_and_older_branch_fixes_are_not_upgrades(log4shell, version):
+    """Review by Amine (PR #4): 2.14.1 is what the user runs; 2.3.1 and 2.12.2 fix older branches."""
+    _, problems = check_finding(good(mitigation=f"Upgrade log4j-core to {version}."), log4shell)
+    assert len(problems) == 1 and version in problems[0]
+
+
+@pytest.mark.parametrize("text", ["It has a CVSS 3.1 base score of 10.0.", "Use TLS 1.2 or HTTP/1.1.",
+                                  "It affects apps on Java 1.8.", "The score is 9.8 out of 10."])
+def test_standards_and_scores_are_not_versions(log4shell, text):
+    """Review by Amine (PR #4): these are not package versions and must not count as hallucinations."""
+    _, problems = check_finding(good(impact=text), log4shell)
+    assert problems == []
+
+
+def test_three_part_version_not_in_summary_is_still_rejected(log4shell):
+    _, problems = check_finding(good(impact="It was introduced in 2.13.0."), log4shell)
+    assert problems and "2.13.0" in problems[0]
+
+
+def test_standard_after_a_keyword_is_ignored_in_the_mitigation_too(log4shell):
+    _, problems = check_finding(good(mitigation="Upgrade log4j-core to 2.25.4 or later (needs Java 1.8)."), log4shell)
     assert problems == []
 
 

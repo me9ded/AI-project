@@ -15,6 +15,7 @@ from src.retrieval.vulnerability_models import RetrievalResult, severity_from_sc
 
 # One row per (vulnerability, package version). Pattern comprehensions collect the lists
 # without multiplying rows. Fixed versions are only taken from the same package (<-HAS_VERSION-(p)).
+# No ORDER BY: rows are matched back to records by idx and sorted in Python (sort_most_severe_first).
 CONTEXT_QUERY = """
 UNWIND $items AS item
 MATCH (c:Vulnerability {id: item.id})
@@ -27,7 +28,6 @@ RETURN item.idx AS idx, c.id AS id,
        CASE WHEN p IS NULL THEN [] ELSE [(c)-[:FIXED_IN]->(f:Version)<-[:HAS_VERSION]-(p) | f.number] END AS fixed_in,
        [(c)-[:DESCRIBED_BY]->(s:Source) | s.url] AS sources,
        [(adv:Advisory)-[:ALIAS_OF]->(c) | adv.id] AS aliases
-ORDER BY coalesce(cvss, -1.0) DESC
 """
 
 _SEVERITY_RANK = {"CRITICAL": 5, "HIGH": 4, "MEDIUM": 3, "LOW": 2, "NONE": 1, "PENDING": 0}
@@ -129,8 +129,19 @@ def _finish(context: VulnContext, result: RetrievalResult) -> VulnContext:
         "sources": _ordered_sources(context.sources),
         "fixed_versions": fixed,
         "fixes_above_installed": _above(fixed, context.installed_version, context.ecosystem),
-        "recommended_upgrade": result.recommended_upgrades.get(context.package) if context.package else None,
+        "recommended_upgrade": _recommended_upgrade(context, result),
     })
+
+
+def _recommended_upgrade(context: VulnContext, result: RetrievalResult) -> str | None:
+    """Task 2 keys recommended_upgrades by package name only. If that name exists in two ecosystems in
+    this result, the upgrade could belong to the other one, so it is not used (the CVE's own fixes are)."""
+    if not context.package:
+        return None
+    ecosystems = {r.ecosystem for r in result.records if r.package_name == context.package}
+    if len(ecosystems) > 1:
+        return None
+    return result.recommended_upgrades.get(context.package)
 
 
 def _real_version(number: str | None) -> str | None:

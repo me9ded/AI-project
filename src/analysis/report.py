@@ -40,7 +40,15 @@ ChatFn = Callable[[list[dict], dict], str]   # (messages, json_schema) -> the mo
 
 
 class LlmUnavailable(RuntimeError):
-    """Ollama is not installed, not running, or the model is missing."""
+    """Ollama is not installed, not running, or the model is missing.
+
+    `events` holds guardrail rejections that happened before the failure (e.g. attempt 1 was rejected and
+    the retry could not reach the model), so they still reach the guardrail log.
+    """
+
+    def __init__(self, message: str, events: list | None = None):
+        super().__init__(message)
+        self.events = list(events or [])
 
 
 # ---------------------------------------------------------------------------
@@ -67,20 +75,31 @@ def max_llm_cards(env: dict | None = None) -> int:
         return DEFAULT_MAX_LLM
 
 
-def ollama_chat(messages: list[dict], schema: dict) -> str:
-    """One chat request to Ollama with a JSON-schema answer format. Imported lazily."""
+def make_ollama_chat(env: dict | None = None) -> ChatFn:
+    """A chat function with ONE Ollama client and the settings read once (call it once per report)."""
     try:
         import ollama
     except ImportError as error:
-        raise LlmUnavailable("the 'ollama' package is not installed") from error
-    env = settings()
+        def unavailable(messages, schema):
+            raise LlmUnavailable("the 'ollama' package is not installed") from error
+        return unavailable
+    env = settings() if env is None else env
     client = ollama.Client(host=env.get("OLLAMA_HOST") or None, timeout=float(env.get("OLLAMA_TIMEOUT") or 120))
-    try:
-        response = client.chat(model=model_name(env), messages=messages, format=schema,
-                               options={"temperature": TEMPERATURE})
-    except Exception as error:   # connection refused, timeout, model not pulled...
-        raise LlmUnavailable(f"{type(error).__name__}: {error}") from error
-    return response.message.content or ""
+    model = model_name(env)
+
+    def chat(messages: list[dict], schema: dict) -> str:
+        try:
+            response = client.chat(model=model, messages=messages, format=schema, options={"temperature": TEMPERATURE})
+        except Exception as error:   # connection refused, timeout, model not pulled...
+            raise LlmUnavailable(f"{type(error).__name__}: {error}") from error
+        return response.message.content or ""
+
+    return chat
+
+
+def ollama_chat(messages: list[dict], schema: dict) -> str:
+    """One chat request with a fresh client (scripts and tests). Reports use make_ollama_chat()."""
+    return make_ollama_chat()(messages, schema)
 
 
 def default_cache():
@@ -114,7 +133,11 @@ def explain(context: VulnContext, chat: ChatFn) -> tuple[ReportCard, list[Guardr
     messages = first_messages(context)
     events: list[GuardrailEvent] = []
     for attempt in (1, 2):
-        reply = chat(messages, schema)
+        try:
+            reply = chat(messages, schema)
+        except Exception as error:   # anything the chat function raises means the model could not answer
+            message = str(error) if isinstance(error, LlmUnavailable) else f"{type(error).__name__}: {error}"
+            raise LlmUnavailable(message, events) from error
         try:
             finding = Finding.model_validate_json(reply)
         except ValidationError as error:
@@ -142,8 +165,8 @@ def generate_report(contexts: list[VulnContext], *, chat: ChatFn | None = None, 
                     cache=None, model: str | None = None, warnings: list[str] | None = None,
                     incomplete: bool = False, graph_used: bool = True) -> Report:
     """One card per context, in the given order (most severe first). Never raises for model problems."""
-    chat = chat or ollama_chat
-    max_llm = max_llm_cards() if max_llm is None else max_llm
+    chat = chat or make_ollama_chat()
+    max_llm = max(0, max_llm_cards() if max_llm is None else max_llm)
     model = model or model_name()
     warnings = list(warnings or [])
     cards: list[ReportCard] = []
@@ -160,8 +183,15 @@ def generate_report(contexts: list[VulnContext], *, chat: ChatFn | None = None, 
             continue
         try:
             card, events = explain(context, chat)
-        except Exception as error:   # LlmUnavailable, or anything else a replacement chat function raises
-            llm_down = str(error) if isinstance(error, LlmUnavailable) else f"{type(error).__name__}: {error}"
+        except LlmUnavailable as error:   # only a failed model call turns the AI off for the rest
+            llm_down = str(error)
+            guardrail_log.extend(error.events)
+            cards.append(template_card(context))
+            continue
+        except Exception as error:        # a bug in our own code: say so, keep the card, keep going
+            log.exception("report generation failed for %s", context.vuln_id)
+            warnings.append(f"Internal error while explaining {context.vuln_id} ({type(error).__name__}: {error}); "
+                            "its card uses the template text.")
             cards.append(template_card(context))
             continue
         guardrail_log.extend(events)
@@ -172,15 +202,15 @@ def generate_report(contexts: list[VulnContext], *, chat: ChatFn | None = None, 
     if llm_down:
         warnings.append(f"Ollama is not available ({llm_down}); the explanations use the template text "
                         "built from the sources.")
-    skipped = len(contexts) - max_llm
-    if skipped > 0 and not llm_down and max_llm == 0:
+    if contexts and max_llm == 0:
         warnings.append("AI explanations are turned off (REPORT_MAX_LLM=0); every card uses the template text "
                         "built from the sources.")
-    elif skipped > 0 and not llm_down:
-        top = "most severe vulnerability was" if max_llm == 1 else f"{max_llm} most severe vulnerabilities were"
-        rest = "one uses" if skipped == 1 else f"{skipped} use"
-        warnings.append(f"Only the {top} explained by the AI; the other {rest} the template text built from the "
-                        "sources.")
+    elif not llm_down:
+        by_ai = sum(card.generated_by == "llm" for card in cards)
+        if by_ai < len(cards):
+            rest = len(cards) - by_ai
+            warnings.append(f"The AI explained {by_ai} of {len(cards)} vulnerabilities; the other "
+                            f"{'one uses' if rest == 1 else f'{rest} use'} the template text built from the sources.")
     return Report(cards=cards, guardrail_log=guardrail_log, warnings=warnings, incomplete=incomplete,
                   graph_used=graph_used)
 

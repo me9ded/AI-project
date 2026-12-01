@@ -15,12 +15,15 @@ from pathlib import Path
 
 from src.analysis.schema import VulnContext
 from src.graph.loader import ensure_schema, load_result
+from src.graph.queries import fetch_contexts as _fetch
 from src.graph.queries import contexts_from_records, fetch_contexts
 from src.retrieval.vulnerability_models import RetrievalResult
 
 __all__ = ["GraphUnavailable", "connect", "graph_contexts", "contexts_from_records"]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+_schema_ready: set[tuple[str, str]] = set()   # (uri, database) where the constraints were already created
 
 
 class GraphUnavailable(RuntimeError):
@@ -61,11 +64,23 @@ def graph_contexts(result: RetrievalResult, driver=None, env: dict | None = None
     env = settings() if env is None else env
     own_driver = driver is None
     driver = connect(env) if own_driver else driver
+    database = env.get("NEO4J_DATABASE") or None
     try:
-        with driver.session(database=env.get("NEO4J_DATABASE") or None) as session:
-            ensure_schema(session)
-            load_result(result, session)
-            return fetch_contexts(result, session)
+        with driver.session(database=database) as session:
+            warnings = []
+            key = (env.get("NEO4J_URI") or str(id(driver)), database or "")
+            if key not in _schema_ready:            # once per process, not on every request
+                warnings += ensure_schema(session)
+                _schema_ready.add(key)
+
+            def load_and_read(tx):
+                load_result(result, tx)
+                return _fetch(result, tx)
+
+            # One write transaction: the read sees exactly what this request wrote, and another
+            # request writing the same vulnerabilities waits until this one is finished.
+            contexts, read_warnings = session.execute_write(load_and_read)
+            return contexts, warnings + read_warnings
     except GraphUnavailable:
         raise
     except Exception as error:

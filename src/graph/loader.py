@@ -3,6 +3,11 @@
     ensure_schema(session)          creates the uniqueness constraints (safe to repeat)
     load_result(result, session)    writes every record with MERGE, so loading twice never duplicates
 
+Each load REPLACES what the graph knows about the vulnerabilities it writes (summary, score, CWEs,
+sources, aliases, and the fixed versions for the same package), so facts from an older Task 2 run never
+pile up. graph_contexts() runs the load and the read in one write transaction, so two requests at the
+same time cannot see each other's half-written data.
+
 `session` is a neo4j Session (anything with .run(query, parameters)). All records go in
 one UNWIND query, so a 60-CVE input is one round trip to AuraDB, not 60.
 """
@@ -14,6 +19,22 @@ from src.retrieval.vulnerability_models import RetrievalResult, VulnerabilityRec
 SCHEMA_FILE = Path(__file__).resolve().parent / "schema.cypher"
 UNKNOWN_VERSION = "unknown"   # Version node used when Task 2 had no installed version
 
+# Step 1 of a load: forget the old facts about these vulnerabilities, so the new records fully replace them.
+CLEAR_QUERY = """
+UNWIND $ids AS vid
+MATCH (c:Vulnerability {id: vid})
+OPTIONAL MATCH (c)-[old_fact:HAS_WEAKNESS|DESCRIBED_BY]->()
+DELETE old_fact
+WITH DISTINCT c
+OPTIONAL MATCH (:Advisory)-[old_alias:ALIAS_OF]->(c)
+DELETE old_alias
+WITH DISTINCT c
+UNWIND [pkg IN $packages WHERE pkg.id = c.id] AS pkg
+MATCH (c)-[old_fix:FIXED_IN]->(:Version)<-[:HAS_VERSION]-(:Package {key: pkg.package_key})
+DELETE old_fix
+"""
+
+# Step 2: write the records.
 LOAD_QUERY = """
 UNWIND $records AS r
 MERGE (c:Vulnerability {id: r.id})
@@ -85,14 +106,28 @@ def schema_statements() -> list[str]:
     return [statement.strip() for statement in "\n".join(lines).split(";") if statement.strip()]
 
 
-def ensure_schema(session) -> None:
+def ensure_schema(session) -> list[str]:
+    """Create the constraints. Returns warnings instead of failing: AuraDB users without admin rights
+    cannot create constraints, and MERGE still works without them (only slower)."""
+    warnings = []
     for statement in schema_statements():
-        session.run(statement)
+        try:
+            session.run(statement)
+        except Exception as error:
+            warnings.append(f"Could not create a Neo4j constraint ({type(error).__name__}); the graph still works.")
+            break
+    return warnings
 
 
 def load_result(result: RetrievalResult, session) -> int:
-    """Write every record of `result` to the graph. Returns how many records were sent."""
+    """Write every record of `result` to the graph (old facts about them are replaced). Returns the count.
+
+    `session` can also be a transaction (anything with .run), which is how graph_contexts() calls it.
+    """
     records = [record_params(record) for record in result.records]
     if records:
+        ids = sorted({r["id"] for r in records})
+        packages = [{"id": r["id"], "package_key": r["package_key"]} for r in records if r["package_key"]]
+        session.run(CLEAR_QUERY, {"ids": ids, "packages": packages})
         session.run(LOAD_QUERY, {"records": records})
     return len(records)

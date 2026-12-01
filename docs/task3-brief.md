@@ -62,10 +62,12 @@ A CVE that came only from the input (no package) is stored without a `Version`; 
    (Same ID patterns as Task 1's `find_ids()`, proposal Table 1.)
 3. Citations not in the context's sources are removed; if none are left, the context's sources are used.
    A URL written in the text that is not a source fails the check.
-4. Every version number in the mitigation must be a fixed version, the recommended upgrade, or the installed version.
+4. Every version number in the mitigation must be a real upgrade: a fixed version above the installed one, or the
+   recommended upgrade (not the installed version, not an older branch's fix; changed after Amine's review).
    (The recommended upgrade is allowed on purpose: for Log4Shell the right advice is the package-wide upgrade,
    which is not in that CVE's own fixed list.) Every version in the explanation and impact must be written in the
-   summary, so the model cannot guess which release had the bug or the fix.
+   summary, so the model cannot guess which release had the bug or the fix. "CVSS 3.1", "TLS 1.2", "HTTP/1.1",
+   "Java 1.8" and plain two-part numbers (scores) in the explanation are not treated as package versions.
 5. A failed check is retried once with the problems appended. A second failure gives the **template card**,
    built only from record fields. Every failure is written to `guardrail_log` (Task 5 counts them).
 

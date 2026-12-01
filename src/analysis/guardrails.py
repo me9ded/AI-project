@@ -9,9 +9,11 @@ The five rules:
 2. Every CVE/GHSA/PYSEC ID in the text must be the context's ID, an alias, or written in its summary.
 3. Citations that are not context sources are removed (none left -> the context's sources);
    a URL in the text that is not a source fails the check.
-4. Every version in the mitigation must be a fixed version, the recommended upgrade or the installed version;
-   every version in the explanation and impact must be written in the summary (the model must not guess
-   which release had the bug or the fix).
+4. Every version in the mitigation must be a real upgrade: a fixed version above the installed one, or the
+   recommended upgrade. Every version in the explanation and impact must be written in the summary (the model
+   must not guess which release had the bug or the fix). Numbers that are not package versions are ignored:
+   "CVSS 3.1", "TLS 1.2", "HTTP/1.1", "Java 1.8", and plain two-part numbers such as a score of 9.8 outside
+   the mitigation.
 5. (report.py) A failed check is retried once, then the template card is used.
 """
 
@@ -32,6 +34,12 @@ VERSION_RE = re.compile(r"(?<![\w.-])v?(\d+(?:\.\d+)+(?:[-.]?[A-Za-z][A-Za-z0-9]
 
 NOT_AVAILABLE = "Not available in the sources."
 
+# A number right after one of these words is a standard, protocol, runtime or score, not a package version.
+_NOT_A_PACKAGE_VERSION = re.compile(
+    r"(?:cvss|tls|ssl|http|https|java|jdk|jre|python|node(?:\.js)?|score|scored|rated|rating|base)[\s:/v]*$",
+    re.IGNORECASE,
+)
+
 
 def find_ids(text: str) -> list[str]:
     """Vulnerability IDs in `text`, upper-cased for comparison, in order, without duplicates."""
@@ -42,8 +50,22 @@ def find_urls(text: str) -> list[str]:
     return list(dict.fromkeys(_clean_url(match.group(0)) for match in URL_RE.finditer(text or "")))
 
 
-def find_versions(text: str) -> list[str]:
-    return list(dict.fromkeys(match.group(1) for match in VERSION_RE.finditer(text or "")))
+def find_versions(text: str, *, skip_two_part: bool = False) -> list[str]:
+    """Package-version-like numbers in `text`, without "CVSS 3.1", "TLS 1.2", "HTTP/1.1", "Java 1.8"...
+
+    skip_two_part also ignores plain X.Y numbers (scores like 9.8); used for the explanation and impact,
+    where they are far more often a score or a standard than a package version.
+    """
+    text = text or ""
+    found = []
+    for match in VERSION_RE.finditer(text):
+        version = match.group(1)
+        if _NOT_A_PACKAGE_VERSION.search(text[max(0, match.start() - 20):match.start()]):
+            continue
+        if skip_two_part and re.fullmatch(r"\d+\.\d+", version):
+            continue
+        found.append(version)
+    return list(dict.fromkeys(found))
 
 
 def allowed_ids(context: VulnContext) -> set[str]:
@@ -51,12 +73,11 @@ def allowed_ids(context: VulnContext) -> set[str]:
 
 
 def allowed_versions(context: VulnContext) -> set[str]:
-    versions = set(context.fixed_versions)
+    """Versions the mitigation may name: real upgrades only (never the installed or an older branch's fix)."""
+    versions = set(context.fixes_above_installed)
     if context.recommended_upgrade:
         versions.add(context.recommended_upgrade)
-    if context.installed_version:
-        versions.add(context.installed_version)
-    return {v.lower() for v in versions}
+    return {v.lower().removeprefix("v") for v in versions}
 
 
 def check_finding(finding: Finding, context: VulnContext) -> tuple[Finding, list[str]]:
@@ -80,22 +101,23 @@ def check_finding(finding: Finding, context: VulnContext) -> tuple[Finding, list
             problems.append(f"mentions {vuln_id}, which is not in the context")
 
     # Rule 3: links only to the context's sources.
-    sources = set(context.sources)
-    quotable = sources | set(find_urls(context.summary))   # a link copied from the summary is a fact too
+    sources = {_norm_url(url): url for url in context.sources}   # compared loosely, shown as the source has it
+    quotable = set(sources) | {_norm_url(url) for url in find_urls(context.summary)}   # a summary link is a fact too
     for url in find_urls(text):
-        if url not in quotable:
+        if _norm_url(url) not in quotable:
             problems.append(f"links to {url}, which is not one of the sources")
-    citations = [url for url in dict.fromkeys(_clean_url(c) for c in finding.citations) if url in sources]
+    citations = list(dict.fromkeys(sources[_norm_url(c)] for c in finding.citations if _norm_url(c) in sources))
     if not citations:
         citations = list(context.sources)
 
     # Rule 4: versions in the advice come from the record.
     versions = allowed_versions(context)
     for version in find_versions(finding.mitigation):
-        if version.lower() not in versions:
-            problems.append(f"mitigation mentions version {version}, which is not a fixed version in the context")
-    in_summary = {v.lower() for v in find_versions(context.summary)}
-    for version in find_versions(f"{finding.explanation}\n{finding.impact}"):
+        if version.lower().removeprefix("v") not in versions:
+            problems.append(f"mitigation mentions version {version}, which is not an upgrade from the installed "
+                            "version listed in the context")
+    in_summary = {v.lower() for v in VERSION_RE.findall(context.summary)}
+    for version in find_versions(f"{finding.explanation}\n{finding.impact}", skip_two_part=True):
         if version.lower() not in in_summary:
             problems.append(f"explanation or impact mentions version {version}, which the summary does not mention; "
                             "only use versions written in the summary")
@@ -173,6 +195,16 @@ def short_name(package: str | None) -> str | None:
     if not package:
         return None
     return package.rsplit(":", 1)[-1]
+
+
+def _norm_url(url: str) -> str:
+    """For comparing only: http/https, letter case of the host and a trailing slash do not matter."""
+    url = _clean_url(url)
+    scheme, sep, rest = url.partition("://")
+    if not sep:
+        return url.rstrip("/")
+    host, slash, path = rest.partition("/")
+    return f"https://{host.lower()}{slash}{path}".rstrip("/")
 
 
 def _clean_url(url: str) -> str:

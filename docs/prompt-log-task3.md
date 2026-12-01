@@ -197,3 +197,29 @@ Spec: `docs/task3-brief.md`.
 - Warning wording for one card ("the most severe vulnerability was…"); the demo script hides the raw log line
   because it prints the guardrail log itself.
 - Full suite: **312 passed, 1 skipped**.
+
+---
+
+## Step 8 – Fixes from Amine's review of PR #4 (2026-12-01)
+
+**Prompt**
+> Amine commented on my pull request (review of the Task 3 code: 4 likely bugs and 6 smaller issues).
+
+Every point was checked against the code; all were real. Each fix has a test named after the review.
+
+| Review point | Fix |
+|---|---|
+| 1. Rule 4 accepts "upgrade to 2.14.1" (installed) or 2.3.1 / 2.12.2 (older branches) | The mitigation may only name `fixes_above_installed` or the recommended upgrade |
+| 2. "CVSS 3.1", "TLS 1.2", "HTTP/1.1", "Java 1.8", "9.8" counted as hallucinated versions | Numbers after those words are skipped; plain two-part numbers are skipped in the explanation and impact |
+| 3. Any exception = "Ollama is down"; attempt-1 rejection lost if the retry fails | Only a failed model call turns the AI off; a bug in our code gives that one card the template and an "Internal error" warning; `LlmUnavailable` carries earlier rejections into the log |
+| 4. Graph facts pile up and mix between runs and concurrent requests | Each load first clears the old CWEs, sources, aliases and same-package fixes of its vulnerabilities; load and read run in one write transaction |
+| Constraints created on every request (and need admin on AuraDB) | Once per process; a refusal is a warning, not a failure |
+| New Ollama client and `.env` read per call | `make_ollama_chat()`: one client per report |
+| `--max-llm -1` and a wrong "Only the N" warning | Negative = 0; the warning counts the cards the AI really wrote |
+| `recommended_upgrades` keyed by name only (Task 2) | Not used when the same name is in two ecosystems in one result |
+| Useless `ORDER BY` | Removed |
+| Exact URL comparison | http/https, host case and a trailing slash are ignored; the card shows the source URL as it is |
+
+**Checks**
+- Full suite: **332 passed, 1 skipped** on Python 3.11, 3.12 and 3.13 (21 new tests).
+- New live test: a stale load followed by a fresh one gives the same contexts as the records on real Neo4j.

@@ -43,6 +43,17 @@ def test_loading_twice_on_real_neo4j_gives_the_same_answer(driver):
     assert first == second
 
 
+def test_real_neo4j_replaces_old_facts(driver):
+    """Old sources/CWEs from an earlier load must not stay on the vulnerability (review of PR #4)."""
+    result = load_retrieval("jinja2")
+    first = result.records[0]
+    stale = result.model_copy(update={"records": [first.model_copy(update={
+        "sources": ["https://old.example/stale"], "cwes": ["CWE-1"]})]})
+    graph_contexts(stale, driver=driver)
+    contexts, _ = graph_contexts(result, driver=driver)
+    assert contexts == contexts_from_records(result)
+
+
 def test_real_report_for_log4shell_passes_the_guardrails(driver):
     pytest.importorskip("ollama")
     report = analyze(load_retrieval("log4shell"), driver=driver, max_llm=1)
