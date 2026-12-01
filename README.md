@@ -105,3 +105,54 @@ tests; answers that depend on the date (such as the recommended Log4j upgrade) m
 
 The component was built test-first (Red → Green → Refactor); the commit history on the
 `brian` branch shows each failing test before the code that made it pass.
+
+---
+
+## Task 4 – Frontend & Integration
+
+The web app: a FastAPI layer that runs the pipeline (Task 1 → 2 → 3) and a Streamlit page with a paste box,
+a screenshot upload and result cards (severity and "actively exploited" badges, upgrade advice, a source link
+under every card). Code: [`src/api/`](src/api/) and [`src/frontend/`](src/frontend/). Tests:
+[`tests/unit/test_api.py`](tests/unit/test_api.py). Prompt log: [`docs/prompt-log-task4.md`](docs/prompt-log-task4.md).
+
+| Endpoint | What it does |
+|---|---|
+| `POST /analyze` | Form field `text` (pasted text) **or** file `image` (PNG/JPG). Returns `status`, `message`, `extraction` (Task 1), `report` (Task 3: `cards` most severe first, `guardrail_log`, `warnings`), `recommended_upgrades`, `warnings`, `timings`. Answers 400 for a bad request and 500, naming the failing stage, if a component raises. |
+| `GET /health` | Checks Ollama (and that the model is pulled), Neo4j, OSV.dev, NVD and the cache file. |
+| `GET /docs` | FastAPI's page for trying both endpoints by hand. |
+
+### Running the app (demo laptop)
+
+Needs Tasks 1–3 on the branch (all merged to `main`). Open **three terminals** in the project folder.
+
+```bash
+# once
+python -m venv .venv
+.venv\Scripts\activate                      # Windows (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+copy .env.example .env                      # macOS/Linux: cp; then fill in NVD_API_KEY (and Neo4j if used)
+ollama pull llama3.1:8b
+
+# terminal 1: the model (skip if the Ollama app is already running)
+ollama serve
+
+# terminal 2: the API (wait for "Application startup complete": the OCR model takes about 20 s)
+uvicorn src.api.main:app --port 8000
+
+# terminal 3: the web page (opens http://localhost:8501)
+streamlit run src/frontend/app.py
+```
+
+The sidebar shows whether Ollama, Neo4j, OSV.dev, NVD and the cache are ready. Neo4j is optional: with
+`NEO4J_URI` empty the reports are built straight from Task 2's records. Start Neo4j **before** the API; the API
+connects once at start-up, so restart it if Neo4j was started later.
+
+### Demo checklist (proposal 4.1)
+
+1. **Demo day, while online:** `python scripts/warm_cache.py --check-offline` (fills Task 2's cache).
+2. Start the three terminals above; check the sidebar is all green.
+3. **Demo inputs** tab: run *Input 1: Log4Shell* and *Input 2: pip-audit screenshot* once before the audience
+   arrives, so the model is loaded and the OCR model is warm.
+4. In the demo: open *What was recognised in the input* to show the OCR text and confidence, then the cards.
+   *Input 2, text version* gives the same packages as the screenshot (image path = text path).
+5. Backup: the OBS recording in `docs/presentation/`.
