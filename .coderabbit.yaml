@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: chill              # fewer nitpicks; switch to "assertive" for stricter reviews
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: ["main"]
+  path_filters:
+    - "!tests/fixtures/**"    # large saved API responses
+    - "!cache/**"
+    - "!**/*.sqlite3"
+    - "!eval/results/**"
+  path_instructions:
+    - path: "src/analysis/**"
+      instructions: >-
+        LLM report generation and guardrails. Flag any path where model text can carry a CVE ID,
+        version, URL or score that is not in the context, and any guardrail that accepts a version
+        that does not upgrade past the installed one.
+    - path: "src/graph/**"
+      instructions: >-
+        Neo4j loading and Cypher. Check MERGE idempotency, data shared between packages and runs,
+        and that the graph path gives the same contexts as contexts_from_records.
+    - path: "src/retrieval/**"
+      instructions: "OSV/NVD/KEV clients: check timeouts, retries, caching and stale-data handling."
+    - path: "tests/**"
+      instructions: "Tests must not hit the network or Ollama/Neo4j unless marked live."
+    - path: ".github/workflows/**"
+      instructions: "Check secret handling, pinned action versions and job timeouts."
+  tools:
+    ruff:
+      enabled: true
+    actionlint:
+      enabled: true
+    gitleaks:
+      enabled: true
+chat:
+  auto_reply: true
