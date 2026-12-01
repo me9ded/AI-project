@@ -107,6 +107,18 @@ def test_severity_compared_only_for_correct_ids():
     assert score_severity(expected, reported) == (1, 2)
 
 
+def test_severity_compares_two_reported_aliases_once():
+    expected = [vuln("CVE-1", "GHSA-a", severity="CRITICAL")]
+    reported = [vuln("CVE-1", severity="CRITICAL"), vuln("GHSA-a", severity="CRITICAL"), vuln("CVE-9")]
+    assert score_severity(expected, reported) == (1, 1)
+
+
+def test_severity_of_aliases_uses_the_first_matching_card():
+    expected = [vuln("CVE-1", "GHSA-a", severity="CRITICAL")]
+    reported = [vuln("CVE-1", severity="HIGH"), vuln("GHSA-a", severity="CRITICAL")]
+    assert score_severity(expected, reported) == (0, 1)
+
+
 def test_severity_missing_in_answer_is_a_disagreement():
     assert score_severity([vuln("CVE-1")], [{"id": "CVE-1", "aliases": [], "severity": None}]) == (0, 1)
 

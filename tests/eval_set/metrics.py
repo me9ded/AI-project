@@ -104,15 +104,19 @@ def score_ids(expected: list[dict], reported: list[dict]) -> IdScore:
 
 
 def score_severity(expected: list[dict], reported: list[dict]) -> tuple[int, int]:
-    """(agreeing, compared): severity of every correctly reported vulnerability vs the NVD-based rating."""
-    want = merge_units(expected)
+    """(agreeing, compared): severity of every correctly reported vulnerability vs the NVD-based rating.
+
+    Each expected vulnerability is compared at most once, like `score_ids`: if it was reported under
+    several aliases (a CVE card and a GHSA card), the first matching reported card's severity counts.
+    """
+    got = merge_units(reported)
     agree = compared = 0
-    for unit in merge_units(reported):
-        match = next((w for w in want if w["ids"] & unit["ids"]), None)
+    for want in merge_units(expected):
+        match = next((u for u in got if u["ids"] & want["ids"]), None)
         if match is None:
             continue
         compared += 1
-        agree += int((unit["severity"] or "").upper() == (match["severity"] or "").upper())
+        agree += int((match["severity"] or "").upper() == (want["severity"] or "").upper())
     return agree, compared
 
 

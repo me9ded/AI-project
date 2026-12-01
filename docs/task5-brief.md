@@ -74,7 +74,7 @@ A reported vulnerability matches an expected one if any ID or alias is shared (`
 | Other IDs in text | IDs written inside the card text that are not expected. Check each by hand: NVD descriptions quote related CVEs ("similar to CVE-…"), which Task 3 allows; an ID the model made up would be a real hallucination |
 | Non-existent IDs | baseline only, `--check-exists`: wrong IDs that NVD/OSV do not know at all |
 | Extraction accuracy | Task 1 packages vs labels (ecosystem + normalised name + version), per `extraction_method` |
-| Severity agreement | severity on correct answers vs the NVD-based rating in `expected.json` |
+| Severity agreement | severity on correct answers vs the NVD-based rating in `expected.json`; each correct vulnerability is compared once, even if reported under several aliases |
 | Guardrail interventions | entries in Task 3's `guardrail_log` (retries and template fallbacks) |
 
 ## 6. Baseline
