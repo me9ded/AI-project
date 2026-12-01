@@ -127,6 +127,63 @@ def test_run_inprocess_sends_screenshots_as_images():
     assert run["error"] == "RuntimeError: OCR exploded" and run["cards"] == []
 
 
+def test_run_inprocess_records_a_malformed_report_as_an_error():
+    def extract(text=None, image=None):
+        return {"source_type": "raw-log", "packages": [], "cve_ids": [], "advisory_ids": []}
+
+    bad = FakeReport({"cards": [{"severity": "HIGH"}]})   # a card without vuln_id
+    run = pipeline.run_inprocess(BY_ID["e01"], extract=extract, retrieve=lambda e: "R",
+                                 build_report=lambda *a, **k: bad)
+    assert run["error"].startswith("KeyError") and run["cards"] == []
+
+
+class FakeSession:
+    def __init__(self, body):
+        self.body = body
+
+    def post(self, url, **kwargs):
+        body = self.body
+
+        class Response:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return body
+
+        return Response()
+
+
+@pytest.mark.parametrize("body", [["not", "a", "dict"], {"cards": [{"severity": "HIGH"}]}, {"report": "oops"}])
+def test_run_api_records_a_malformed_response_as_an_error(body):
+    run = pipeline.run_api(BY_ID["e02"], "http://api.test", session=FakeSession(body))
+    assert run["error"] is not None and run["cards"] == []
+
+
+def test_build_expected_refuses_to_write_when_a_real_id_is_not_found(tmp_path, monkeypatch):
+    import src.retrieval
+    from tests.eval_set import build_expected
+
+    class EmptyResult:
+        def model_dump(self):
+            return {"incomplete": False, "warnings": [], "records": []}
+
+    monkeypatch.setattr(src.retrieval, "retrieve", lambda extraction: EmptyResult())
+    monkeypatch.setattr(build_expected, "load_labels", lambda: [BY_ID["e07"]])
+    out = tmp_path / "expected.json"
+    assert BY_ID["e07"]["cve_ids"], "e07 must label at least one real ID"
+    assert build_expected.main(["--out", str(out)]) == 1
+    assert not out.exists()
+
+
+def test_chart_title_flags_a_partial_comparison():
+    pytest.importorskip("matplotlib")
+    from tests.eval_set.make_charts import input_counts
+
+    assert input_counts({"overall": {"inputs": "33"}}, {"overall": {"inputs": "33"}}) == "33 inputs"
+    assert "partial comparison" in input_counts({"overall": {"inputs": "33"}}, {"overall": {"inputs": "1"}})
+
+
 # --- run_eval.score_run ---------------------------------------------------------------------
 
 def run_with(cards, extraction=None):

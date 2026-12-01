@@ -10,8 +10,10 @@ retrieve() (OSV.dev, NVD, CISA KEV). Using a perfect extraction means the expect
 the labels and the databases, not on Task 1. The result is then checked by hand (see the prompt log):
 spot-check records against osv.dev and nvd.nist.gov.
 
-It stops with exit code 1 if any lookup was incomplete (an API was down), or if a fake ID was found in a
-database, because then the expected answer would be wrong (risk T5-R1).
+It stops with exit code 1, and writes nothing, if any lookup was incomplete (an API was down), if a fake ID
+was found in a database, or if a real ID written in an input (labels.json cve_ids/advisory_ids) was not
+returned by any database, because then the expected answer would be wrong (risk T5-R1). There are no
+exceptions: fix the label instead (a "real" ID that no database knows belongs in fake_ids).
 """
 
 import argparse
@@ -40,7 +42,7 @@ def expected_for(label: dict, retrieve) -> tuple[dict, list[str]]:
             problems.append(f"{label['id']}: {fake} is labelled fake but a database knows it")
     for real in label["cve_ids"] + label["advisory_ids"]:
         if real.upper() not in found:
-            problems.append(f"{label['id']}: note: {real} is written in the input but no database returned it")
+            problems.append(f"{label['id']}: {real} is labelled real but no database returned it")
     return {"file": label["file"], "type": label["type"], "vulns": vulns}, problems
 
 
@@ -72,7 +74,7 @@ def main(argv=None) -> int:
 
     for line in problems:
         print(line)
-    blocking = [p for p in problems if ": note: " not in p]
+    blocking = problems   # every problem blocks the write (module docstring)
 
     if args.diff:
         old = json.loads(args.out.read_text(encoding="utf-8"))["inputs"] if args.out.exists() else {}

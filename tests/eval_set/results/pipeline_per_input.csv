@@ -1,7 +1,7 @@
 input_id,type,file,source_type,extraction_method,pkg_tp,pkg_fp,pkg_fn,extraction_exact,expected,reported,tp,missed,hallucinated,precision,recall,missed_ids,hallucinated_ids,other_ids_in_text,severity_agree,severity_compared,cards_llm,cards_template,guardrail_events,incomplete,seconds,error
 e01,log,e01_log4shell.log,raw-log,regex,2,0,0,True,9,9,9,0,0,1.000,1.000,,,,9,9,9,0,0,False,308.320,
 e02,pip-audit,e02_pip_audit_jinja2.txt,pip-audit,regex,1,0,0,True,6,6,6,0,0,1.000,1.000,,,,6,6,6,0,0,False,161.630,
-e03,pip-audit,e03_pip_audit_jinja2.json,pip-audit,parser,1,0,0,True,6,6,6,0,0,1.000,1.000,,,,6,6,6,0,0,False,139.660,
+e03,pip-audit,e03_pip_audit_jinja2.json,pip-audit,parser,1,0,1,False,6,6,6,0,0,1.000,1.000,,,,6,6,6,0,0,False,139.660,
 e04,note,e04_jackson_note.txt,raw-log,llm,1,0,0,True,60,60,60,0,0,1.000,1.000,,,,60,60,5,55,0,False,230.120,
 e05,requirements,e05_requirements.txt,raw-log,regex,2,0,0,True,11,11,11,0,0,1.000,1.000,,,,11,11,0,11,0,False,122.340,
 e06,note,e06_npm_note.txt,raw-log,regex,2,0,0,True,13,13,13,0,0,1.000,1.000,,,,13,13,10,3,0,False,267.040,

@@ -137,3 +137,10 @@ def test_find_ids_agrees_with_task1_once_it_is_merged():
             "GHSA-JFH8-C2JP-5V3Q PYSEC-2019-217")
     cve_ids, advisory_ids = patterns.find_ids(text)
     assert find_ids(text) == cve_ids + advisory_ids
+
+
+def test_extraction_treats_an_empty_version_like_no_version():
+    truth = [{"name": "lodash", "version": None, "ecosystem": "npm"}]
+    found = [{"name": "lodash", "version": " ", "ecosystem": "npm"}]
+    s = score_extraction(truth, found)
+    assert (s.true_positives, s.false_positives, s.false_negatives) == (1, 0, 0)

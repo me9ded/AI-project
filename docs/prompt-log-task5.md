@@ -64,7 +64,7 @@ no Neo4j, report cache off. About 2 hours for 33 inputs (≈30 s per LLM card).
 | Recall | 0.966 (374 of 387; 13 missed) |
 | Hallucinated vulnerabilities | 0 (fake-ID inputs: 0 reported) |
 | Severity agreement with NVD | 1.000 |
-| Extraction | 28 of 33 inputs exact; by method: llm 2/2, ocr+regex 4/4, parser 2/2, regex 20/25 |
+| Extraction | 27 of 33 inputs exact; by method: llm 2/2, ocr+regex 4/4, parser 1/2, regex 20/25 (rescored after e03's label gained the clean markupsafe 3.0.4, which the parser drops) |
 | Guardrail interventions | 1 (e29); 104 LLM cards, 270 template cards |
 
 **What had to be fixed or decided**

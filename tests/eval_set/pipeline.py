@@ -65,17 +65,17 @@ def run_inprocess(label: dict, *, use_graph: bool = False, max_llm: int | None =
             extraction = extract(text=read_text(label))
         result = retrieve(extraction)
         report = build_report(result, use_graph=use_graph, max_llm=max_llm, cache=report_cache).model_dump()
+        run = {
+            "extraction": extraction_view(extraction),
+            "cards": [card_view(card) for card in report["cards"]],
+            "guardrail_events": len(report.get("guardrail_log") or []),
+            "incomplete": bool(report.get("incomplete")),
+            "warnings": list(extraction.get("warnings") or []) + list(report.get("warnings") or []),
+            "error": None,
+        }
     except Exception as error:   # one broken input must not stop the whole evaluation
         return _empty_run(time.perf_counter() - start, f"{type(error).__name__}: {error}")
-    return {
-        "extraction": extraction_view(extraction),
-        "cards": [card_view(card) for card in report["cards"]],
-        "guardrail_events": len(report.get("guardrail_log") or []),
-        "incomplete": bool(report.get("incomplete")),
-        "warnings": list(extraction.get("warnings") or []) + list(report.get("warnings") or []),
-        "seconds": time.perf_counter() - start,
-        "error": None,
-    }
+    return {**run, "seconds": time.perf_counter() - start}
 
 
 def run_api(label: dict, base_url: str, *, session=None, timeout: float = 600) -> dict:
@@ -98,15 +98,17 @@ def run_api(label: dict, base_url: str, *, session=None, timeout: float = 600) -
             response = session.post(url, data={"text": read_text(label)}, timeout=timeout)
         response.raise_for_status()
         body = response.json()
-    except Exception as error:
+        report = body.get("report", body) if isinstance(body, dict) else body
+        if not isinstance(report, dict):
+            raise TypeError(f"expected a JSON object with the report, got {type(report).__name__}")
+        run = {
+            "extraction": extraction_view(body.get("extraction")),
+            "cards": [card_view(card) for card in report.get("cards", [])],
+            "guardrail_events": len(report.get("guardrail_log") or []),
+            "incomplete": bool(report.get("incomplete")),
+            "warnings": list(report.get("warnings") or []),
+            "error": None,
+        }
+    except Exception as error:   # one broken response must not stop the whole evaluation
         return _empty_run(time.perf_counter() - start, f"{type(error).__name__}: {error}")
-    report = body.get("report", body)
-    return {
-        "extraction": extraction_view(body.get("extraction")),
-        "cards": [card_view(card) for card in report.get("cards", [])],
-        "guardrail_events": len(report.get("guardrail_log") or []),
-        "incomplete": bool(report.get("incomplete")),
-        "warnings": list(report.get("warnings") or []),
-        "seconds": time.perf_counter() - start,
-        "error": None,
-    }
+    return {**run, "seconds": time.perf_counter() - start}

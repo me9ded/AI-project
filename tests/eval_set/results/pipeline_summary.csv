@@ -1,6 +1,6 @@
 group,inputs,expected,reported,true_positives,precision,recall,missed,hallucinated,inputs_with_hallucination,other_ids_in_text,severity_agreement,extraction_precision,extraction_recall,extraction_exact_inputs,guardrail_events,cards_llm,cards_template,errors,mean_seconds
-overall,33,387,374,374,1.000,0.966,13,0,0,8,1.000,0.909,0.851,28,1,104,270,0,177.777
-pip-audit,8,85,85,85,1.000,1.000,0,0,0,2,1.000,1.000,1.000,8,0,30,55,0,191.581
+overall,33,387,374,374,1.000,0.966,13,0,0,8,1.000,0.909,0.833,27,1,104,270,0,177.777
+pip-audit,8,85,85,85,1.000,1.000,0,0,0,2,1.000,1.000,0.900,7,0,30,55,0,191.581
 npm-audit,2,14,14,14,1.000,1.000,0,0,0,0,1.000,0.000,0.000,0,0,7,7,0,257.505
 requirements,2,67,67,67,1.000,1.000,0,0,0,2,1.000,1.000,1.000,2,0,0,67,0,127.545
 log,7,117,104,104,1.000,0.889,13,0,0,4,1.000,0.867,0.812,4,0,26,78,0,217.301

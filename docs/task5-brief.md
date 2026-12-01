@@ -55,11 +55,14 @@ report and the demo (proposal Table 8, 7:30–9:00).
 | `fake-id` | 3 | IDs with the right shape that do not exist (e.g. `CVE-2099-0001`), one invented package |
 
 **Expected answers (risk T5-R1).** `build_expected.py` gives Task 2 the *hand-labelled* packages and IDs (a perfect
-Task 1) and keeps every confirmed vulnerability. It refuses to write the file if a lookup was incomplete or a fake
-ID exists. The result is spot-checked by hand against osv.dev and nvd.nist.gov (prompt log).
+Task 1) and keeps every confirmed vulnerability. It refuses to write the file if a lookup was incomplete, a fake
+ID exists, or a labelled real ID is returned by no database (no exceptions: such an ID is relabelled as fake). The result is spot-checked by hand against osv.dev and nvd.nist.gov (prompt log).
 **Limitation:** retrieval is also how the pipeline finds vulnerabilities, so the evaluation measures extraction,
 the report and the guardrails end to end, while retrieval correctness rests on the hand check and Task 2's own tests.
 Packages written without a version (npm audit text shows ranges only) are labelled but not looked up.
+**Package labels** list every installed package the input names with its version, *including clean ones* (e.g.
+`markupsafe 3.0.4` in e03's pip-audit JSON, `gunicorn` in e24), because extraction accuracy scores what Task 1
+reads, not what is vulnerable. Version ranges such as `Flask>=2.0` are not installed versions and are not labelled.
 
 ## 5. Metrics (proposal 4.2), overall and per input type
 A reported vulnerability matches an expected one if any ID or alias is shared (`CVE-2020-28493` ↔ `PYSEC-2021-66`).

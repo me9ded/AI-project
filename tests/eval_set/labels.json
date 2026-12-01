@@ -56,6 +56,11 @@
           "name": "jinja2",
           "version": "2.10",
           "ecosystem": "PyPI"
+        },
+        {
+          "name": "markupsafe",
+          "version": "3.0.4",
+          "ecosystem": "PyPI"
         }
       ],
       "cve_ids": [

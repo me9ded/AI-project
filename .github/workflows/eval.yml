@@ -34,7 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MERGE_BRANCHES: ${{ inputs.merge-branches || 'nibir fouzi' }}
+  # Tag pushes merge the default branches; a manual run uses the input as typed (empty = merge nothing).
+  MERGE_BRANCHES: ${{ github.event_name == 'push' && 'nibir fouzi' || inputs.merge-branches }}
   OLLAMA_MODEL: ${{ inputs.model || 'llama3.1:8b' }}
   REPORT_MAX_LLM: ${{ inputs.max-llm || '10' }}
   RUN_BASELINE: ${{ github.event_name == 'push' || inputs.baseline }}

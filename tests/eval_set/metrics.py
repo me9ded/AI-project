@@ -122,7 +122,9 @@ def _package_key(package: dict) -> tuple[str, str, str | None]:
     name = package.get("name") or ""
     name = re.sub(r"[-_.]+", "-", name).lower() if ecosystem == "PyPI" else name.lower()
     version = package.get("version")
-    return ecosystem, name, version.strip() if isinstance(version, str) else version
+    if isinstance(version, str):
+        version = version.strip()
+    return ecosystem, name, version or None   # "" and None both mean "no version"
 
 
 @dataclass

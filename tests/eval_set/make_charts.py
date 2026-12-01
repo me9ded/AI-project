@@ -42,6 +42,14 @@ def number(value: str) -> float | None:
     return None if value in ("", "-", None) else float(value)
 
 
+def input_counts(pipe: dict, base: dict) -> str:
+    """"33 inputs", or both counts and a warning when one run is missing inputs (e.g. a timed-out CI shard)."""
+    n_pipe, n_base = pipe["overall"]["inputs"], base["overall"]["inputs"]
+    if n_pipe == n_base:
+        return f"{n_pipe} inputs"
+    return f"pipeline {n_pipe} vs baseline {n_base} inputs, partial comparison"
+
+
 def _style(ax, title: str) -> None:
     ax.set_title(title, loc="left", fontsize=13, color=TEXT, pad=14)
     for side in ("top", "right", "left"):
@@ -86,7 +94,7 @@ def main(out: Path = RESULTS_DIR) -> int:
         (BASELINE[0], BASELINE[1], [number(base["overall"][m]) for m in metrics]),
     ], ".2f")
     ax.set_ylim(0, 1.1)
-    _style(ax, f"Overall precision and recall ({pipe['overall']['inputs']} inputs)")
+    _style(ax, f"Overall precision and recall ({input_counts(pipe, base)})")
     save(fig, "overall_precision_recall.png", out)
 
     fig, ax = plt.subplots(figsize=(9, 4.4))
