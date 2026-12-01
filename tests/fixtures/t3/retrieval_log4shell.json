@@ -1,0 +1,210 @@
+{
+  "records": [
+    {
+      "id": "CVE-2021-44228",
+      "aliases": [
+        "GHSA-jfh8-c2jp-5v3q"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message p \u2026",
+      "cvss_score": 10.0,
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-20",
+        "CWE-400",
+        "CWE-502",
+        "CWE-917"
+      ],
+      "fixed_versions": [
+        "2.15.0",
+        "2.3.1",
+        "2.12.2"
+      ],
+      "in_kev": true,
+      "sources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+        "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ]
+    },
+    {
+      "id": "CVE-2021-44832",
+      "aliases": [
+        "GHSA-8489-44mv-ggj8"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Improper Input Validation and Injection in Apache Log4j2",
+      "cvss_score": null,
+      "severity": "MEDIUM",
+      "cwes": [
+        "CWE-20",
+        "CWE-74"
+      ],
+      "fixed_versions": [
+        "2.3.2",
+        "2.12.4",
+        "2.17.1"
+      ],
+      "in_kev": false,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-8489-44mv-ggj8"
+      ]
+    },
+    {
+      "id": "CVE-2021-45046",
+      "aliases": [
+        "GHSA-7rjr-3q55-vv33"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Incomplete fix for Apache Log4j vulnerability",
+      "cvss_score": null,
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-502",
+        "CWE-917"
+      ],
+      "fixed_versions": [
+        "2.16.0",
+        "2.12.2",
+        "2.3.1"
+      ],
+      "in_kev": true,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-7rjr-3q55-vv33",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ]
+    },
+    {
+      "id": "CVE-2021-45105",
+      "aliases": [
+        "GHSA-p6xc-xr62-6r2g"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion",
+      "cvss_score": null,
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20",
+        "CWE-674"
+      ],
+      "fixed_versions": [
+        "2.12.3",
+        "2.17.0",
+        "2.3.1"
+      ],
+      "in_kev": false,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-p6xc-xr62-6r2g"
+      ]
+    },
+    {
+      "id": "CVE-2025-68161",
+      "aliases": [
+        "GHSA-vc5p-v9hr-52mj"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Apache Log4j does not verify the TLS hostname in its Socket Appender",
+      "cvss_score": null,
+      "severity": "MEDIUM",
+      "cwes": [
+        "CWE-297"
+      ],
+      "fixed_versions": [
+        "2.25.3"
+      ],
+      "in_kev": false,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-vc5p-v9hr-52mj"
+      ]
+    },
+    {
+      "id": "CVE-2026-34477",
+      "aliases": [
+        "GHSA-6hg6-v5c8-fphq"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration",
+      "cvss_score": null,
+      "severity": "MEDIUM",
+      "cwes": [
+        "CWE-297"
+      ],
+      "fixed_versions": [
+        "2.25.4"
+      ],
+      "in_kev": false,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-6hg6-v5c8-fphq"
+      ]
+    },
+    {
+      "id": "CVE-2026-34479",
+      "aliases": [
+        "GHSA-h383-gmxw-35v2"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLayout due to unescaped XML 1.0 forbidden characters",
+      "cvss_score": null,
+      "severity": "MEDIUM",
+      "cwes": [
+        "CWE-116"
+      ],
+      "fixed_versions": [
+        "2.25.4"
+      ],
+      "in_kev": false,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-h383-gmxw-35v2"
+      ]
+    },
+    {
+      "id": "CVE-2026-34480",
+      "aliases": [
+        "GHSA-3pxv-7cmr-fjr4"
+      ],
+      "package_name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "installed_version": "2.14.1",
+      "affected": true,
+      "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters",
+      "cvss_score": null,
+      "severity": "MEDIUM",
+      "cwes": [
+        "CWE-116"
+      ],
+      "fixed_versions": [
+        "2.25.4"
+      ],
+      "in_kev": false,
+      "sources": [
+        "https://osv.dev/vulnerability/GHSA-3pxv-7cmr-fjr4"
+      ]
+    }
+  ],
+  "recommended_upgrades": {
+    "org.apache.logging.log4j:log4j-core": "2.25.4"
+  },
+  "incomplete": false,
+  "warnings": []
+}
