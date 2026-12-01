@@ -1,5 +1,7 @@
 # AI-Powered CVE Tracker
 
+[![Tests](https://github.com/me9ded/AI-project/actions/workflows/tests.yml/badge.svg)](https://github.com/me9ded/AI-project/actions/workflows/tests.yml)
+
 CST8327 Section 011, Group 5. A web app that turns scanner output, logs and screenshots
 into a grounded vulnerability report (see the group proposal for the full design).
 
@@ -94,9 +96,23 @@ no network and checks the answers match. It exits with code 1 and says
 
 ### Tests
 
+The tests run on GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)), not on our laptops:
+
+- **Unit tests** (no network, about 5 seconds) run on every push to any branch and on every pull request
+  to `main`, with Python 3.11 and 3.12. A red check on a PR means it should not be merged.
+- **Live checks** against the real APIs (`pytest -m live`) run every Monday, or by hand:
+  **Actions → Tests → Run workflow** and tick *live* (uses the optional `NVD_API_KEY` secret).
+- **Merged** (by hand, tick *merged*): the unit tests after merging the task branches that are not on
+  `main` yet, so tests that need Task 1 or 3 run too.
+
+Reading the results: open the run for your commit in the **Actions** tab (the pytest summary is on the
+run page), or from a terminal:
+
 ```bash
-python -m pytest            # unit tests: no network, no real waiting (about 5 seconds)
-python -m pytest -m live    # live checks against the real APIs (about 1 minute without a key)
+gh run list --workflow tests.yml --branch <your-branch>   # latest runs
+gh run watch                                              # follow a run live
+gh run view <run-id> --log-failed                         # only the failing output
+gh workflow run tests.yml -f live=true                    # start the live checks (once tests.yml is on main)
 ```
 
 The unit tests use saved API responses in [`tests/fixtures/t2/`](tests/fixtures/t2/).
@@ -105,3 +121,52 @@ tests; answers that depend on the date (such as the recommended Log4j upgrade) m
 
 The component was built test-first (Red → Green → Refactor); the commit history on the
 `brian` branch shows each failing test before the code that made it pass.
+
+---
+
+## Task 5 – Evaluation
+
+Measures the whole pipeline on 33 labelled inputs and compares it with Llama 3.1 8B answering from memory
+(no retrieval): precision, recall, missed and hallucinated vulnerability IDs, overall and per input type.
+
+- Code and data: [`tests/eval_set/`](tests/eval_set/)
+- Design: [`docs/task5-brief.md`](docs/task5-brief.md) · Prompt log: [`docs/prompt-log-task5.md`](docs/prompt-log-task5.md)
+- Results: [`tests/eval_set/results/`](tests/eval_set/results/) (CSVs and charts for the report and slides)
+
+### Running it
+
+Needs Tasks 1–3 on the same branch, Ollama with `llama3.1:8b`, and `matplotlib` for the charts
+(`pip install matplotlib`). Run from the project folder:
+
+```bash
+python tests/eval_set/build_expected.py --diff   # optional: have the databases changed since expected.json?
+python tests/eval_set/run_eval.py                # pipeline: extract -> retrieve -> report (in-process)
+python tests/eval_set/run_eval.py --api http://localhost:8000   # same, through Task 4's POST /analyze
+python tests/eval_set/baseline.py --check-exists # Llama 3.1 8B alone, and which wrong IDs do not exist
+python tests/eval_set/make_charts.py             # PNG charts from the two summary CSVs
+```
+
+- The first run fills Task 2's cache (slow without an `NVD_API_KEY`); later runs use the cache.
+- On macOS with the python.org installer, run "Install Certificates.command" once (or set `SSL_CERT_FILE` to
+  `certifi`'s bundle), otherwise EasyOCR cannot download its models and every screenshot reads as empty.
+- The Task 5 unit tests (no network or Ollama needed) run with the others in the **Tests** workflow.
+
+### Running it on GitHub Actions
+
+[`.github/workflows/eval.yml`](.github/workflows/eval.yml) runs the same evaluation on GitHub's runners, so no
+laptop has to stay on for two hours. Start it with **Actions → Task 5 evaluation → Run workflow** (the button
+appears once the file is on `main`), or from any branch with a tag:
+
+```bash
+git tag eval-2026-12-07 && git push origin eval-2026-12-07
+```
+
+- Jobs: unit tests and cache warm-up (also runs `build_expected.py --diff`) → 6 parallel parts
+  (`--shard K/6`, pipeline then baseline) → one job that combines them (`--rescore`), draws the charts and
+  shows the summary table on the run page. Download the **eval-results** artifact to get the CSVs and PNGs.
+- Runners have no GPU: about a minute per report card, so the whole run takes about 1.5–2 hours.
+- Until Tasks 1 and 3 are on `main`, the workflow merges the `nibir` and `fouzi` branches first
+  (the `merge-branches` input; branches that no longer exist are skipped).
+- Optional: add the repository secret `NVD_API_KEY` (Settings → Secrets and variables → Actions).
+- To combine part-runs by hand: `python tests/eval_set/run_eval.py --rescore part1/ part2/ ...`
+  (same for `baseline.py`).

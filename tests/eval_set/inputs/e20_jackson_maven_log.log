@@ -1,0 +1,5 @@
+[INFO] --- maven-dependency-plugin:3.6.1:copy-dependencies (default) @ orders-service ---
+[INFO] Copying jackson-databind-2.13.2.jar to /build/orders-service/target/lib/jackson-databind-2.13.2.jar
+[INFO] Copying jackson-core-2.13.2.jar to /build/orders-service/target/lib/jackson-core-2.13.2.jar
+[INFO] Copying jackson-annotations-2.13.2.jar to /build/orders-service/target/lib/jackson-annotations-2.13.2.jar
+[INFO] BUILD SUCCESS
