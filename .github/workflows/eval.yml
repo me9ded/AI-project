@@ -1,0 +1,143 @@
+# Task 5: run the evaluation set (pipeline + no-retrieval baseline) on GitHub's runners.
+#
+# Start it from the Actions tab ("Run workflow"), or push a tag that starts with eval-:
+#     git tag eval-2026-12-07 && git push origin eval-2026-12-07
+# (Run-workflow buttons only appear once this file is on main; tags work from any branch.)
+#
+# Runners have no GPU, so one Llama 3.1 8B report card takes about a minute. The 33 inputs are split
+# over parallel jobs (matrix), then one job combines them. Results, charts and a summary table are
+# attached to the run as the "eval-results" artifact. Set the repository secret NVD_API_KEY to make
+# the NVD lookups 10x faster (optional).
+name: Task 5 evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      merge-branches:
+        description: Task branches to merge first (until they are on main)
+        default: "nibir fouzi"
+      model:
+        description: Ollama model for the reports and the baseline
+        default: "llama3.1:8b"
+      max-llm:
+        description: Report cards explained by the model per input (REPORT_MAX_LLM)
+        default: "10"
+      baseline:
+        description: Also run the no-retrieval baseline
+        type: boolean
+        default: true
+  push:
+    tags: ["eval-*"]
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Tag pushes merge the default branches; a manual run uses the input as typed (empty = merge nothing).
+  MERGE_BRANCHES: ${{ github.event_name == 'push' && 'nibir fouzi' || inputs.merge-branches }}
+  OLLAMA_MODEL: ${{ inputs.model || 'llama3.1:8b' }}
+  REPORT_MAX_LLM: ${{ inputs.max-llm || '10' }}
+  RUN_BASELINE: ${{ github.event_name == 'push' || inputs.baseline }}
+  NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+  CVE_CACHE_PATH: cache/retrieval.sqlite3
+  OLLAMA_TIMEOUT: "600"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  warm:
+    name: Unit tests and vulnerability cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/eval-setup
+        with:
+          merge-branches: ${{ env.MERGE_BRANCHES }}
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Restore the cache from the last run
+        uses: actions/cache/restore@v6
+        with:
+          path: cache/retrieval.sqlite3
+          key: retrieval-${{ github.run_id }}
+          restore-keys: retrieval-
+      - name: Fill the cache and check expected.json against today's databases
+        # --diff writes nothing; it lists inputs whose expected answer would change (re-check them by hand).
+        run: python tests/eval_set/build_expected.py --diff || echo "::warning::Some lookups were incomplete; jobs will fetch the rest themselves"
+      - name: Save the cache for the next run
+        uses: actions/cache/save@v6
+        with:
+          path: cache/retrieval.sqlite3
+          key: retrieval-${{ github.run_id }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: retrieval-cache
+          path: cache/retrieval.sqlite3
+          retention-days: 1
+
+  shard:
+    name: Inputs part ${{ matrix.part }}/6
+    needs: warm
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/eval-setup
+        with:
+          merge-branches: ${{ env.MERGE_BRANCHES }}
+          ollama-model: ${{ env.OLLAMA_MODEL }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: retrieval-cache
+          path: cache
+      - name: Pipeline (extract -> retrieve -> report)
+        run: python tests/eval_set/run_eval.py --shard ${{ matrix.part }}/6 --out shard-out
+      - name: Baseline (model alone)
+        if: env.RUN_BASELINE == 'true'
+        run: python tests/eval_set/baseline.py --shard ${{ matrix.part }}/6 --check-exists --out shard-out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shard-${{ matrix.part }}
+          path: shard-out/*_runs.json
+          retention-days: 7
+
+  combine:
+    name: Combine results and charts
+    needs: shard
+    if: always() && needs.shard.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install matplotlib
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: shards
+      - name: Score the pipeline runs of every part
+        run: python tests/eval_set/run_eval.py --rescore shards/*/
+      - name: Score the baseline runs of every part
+        if: env.RUN_BASELINE == 'true'
+        run: |
+          python tests/eval_set/baseline.py --rescore shards/*/
+          python tests/eval_set/make_charts.py
+      - name: Summary table
+        run: python tests/eval_set/ci_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eval-results
+          path: tests/eval_set/results/

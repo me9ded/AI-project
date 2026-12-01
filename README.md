@@ -1,5 +1,7 @@
 # AI-Powered CVE Tracker
 
+[![Tests](https://github.com/me9ded/AI-project/actions/workflows/tests.yml/badge.svg)](https://github.com/me9ded/AI-project/actions/workflows/tests.yml)
+
 CST8327 Section 011, Group 5. A web app that turns scanner output, logs and screenshots
 into a grounded vulnerability report (see the group proposal for the full design).
 
@@ -94,9 +96,23 @@ no network and checks the answers match. It exits with code 1 and says
 
 ### Tests
 
+The tests run on GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)), not on our laptops:
+
+- **Unit tests** (no network, about 5 seconds) run on every push to any branch and on every pull request
+  to `main`, with Python 3.11 and 3.12. A red check on a PR means it should not be merged.
+- **Live checks** against the real APIs (`pytest -m live`) run every Monday, or by hand:
+  **Actions → Tests → Run workflow** and tick *live* (uses the optional `NVD_API_KEY` secret).
+- **Merged** (by hand, tick *merged*): the unit tests after merging the task branches that are not on
+  `main` yet, so tests that need Task 1 or 3 run too.
+
+Reading the results: open the run for your commit in the **Actions** tab (the pytest summary is on the
+run page), or from a terminal:
+
 ```bash
-python -m pytest            # unit tests: no network, no real waiting (about 5 seconds)
-python -m pytest -m live    # live checks against the real APIs (about 1 minute without a key)
+gh run list --workflow tests.yml --branch <your-branch>   # latest runs
+gh run watch                                              # follow a run live
+gh run view <run-id> --log-failed                         # only the failing output
+gh workflow run tests.yml -f live=true                    # start the live checks (once tests.yml is on main)
 ```
 
 The unit tests use saved API responses in [`tests/fixtures/t2/`](tests/fixtures/t2/).
@@ -106,90 +122,51 @@ tests; answers that depend on the date (such as the recommended Log4j upgrade) m
 The component was built test-first (Red → Green → Refactor); the commit history on the
 `brian` branch shows each failing test before the code that made it pass.
 
-## Task 3 – AI Analysis, Report Generation & Graph RAG
+---
 
-Loads Task 2's records into Neo4j, reads one fact sheet per vulnerability back with a Cypher query, and asks
-the local Llama model (Ollama) to explain each one: what it is, what an attacker could do, and how to fix it.
-Code checks every answer before it reaches the user. The model only explains facts it is given; severity,
-CVSS score, KEV flag and fixed versions are copied from the record by code.
+## Task 5 – Evaluation
 
-- Code: `src/graph/` (schema, loader, Cypher query) and `src/analysis/` (prompts, report, guardrails)
-- Spec: [docs/task3-brief.md](docs/task3-brief.md) · Prompt log: [docs/prompt-log-task3.md](docs/prompt-log-task3.md)
+Measures the whole pipeline on 33 labelled inputs and compares it with Llama 3.1 8B answering from memory
+(no retrieval): precision, recall, missed and hallucinated vulnerability IDs, overall and per input type.
 
-### Setup
+- Code and data: [`tests/eval_set/`](tests/eval_set/)
+- Design: [`docs/task5-brief.md`](docs/task5-brief.md) · Prompt log: [`docs/prompt-log-task5.md`](docs/prompt-log-task5.md)
+- Results: [`tests/eval_set/results/`](tests/eval_set/results/) (CSVs and charts for the report and slides)
 
-On top of the Task 2 setup:
+### Running it
 
-1. `pip install -r requirements.txt` (adds `neo4j` and `ollama`).
-2. Install [Ollama](https://ollama.com/download) and run `ollama pull llama3.1:8b` once. It's the same model as Task 1.
-3. Neo4j: start a database in Neo4j Desktop (or use the team's AuraDB Free instance) and fill in `.env`:
+Needs Tasks 1–3 on the same branch, Ollama with `llama3.1:8b`, and `matplotlib` for the charts
+(`pip install matplotlib`). Run from the project folder:
 
-| Variable | Default | What it does |
-|----------|---------|--------------|
-| `NEO4J_URI` | none | `bolt://localhost:7687` for Desktop, `neo4j+s://….databases.neo4j.io` for AuraDB. Blank = no graph: the report is built from Task 2's records directly, with a warning. |
-| `NEO4J_USER`, `NEO4J_PASSWORD` | `neo4j`, none | Database login |
-| `NEO4J_DATABASE` | default database | Only if you created another database |
-| `OLLAMA_MODEL`, `OLLAMA_HOST`, `OLLAMA_TIMEOUT` | `llama3.1:8b`, local, 120 | Same settings as Task 1 |
-| `REPORT_MAX_LLM` | 10 | How many of the most severe vulnerabilities get an AI explanation; the rest get template text |
-| `REPORT_CACHE_PATH` | `cache/reports.sqlite3` | Cache of checked answers, so a second run is instant |
-
-The constraints in `src/graph/schema.cypher` are created automatically on first use.
-
-### Usage
-
-```python
-from src.retrieval import retrieve
-from src.analysis import analyze
-
-result = retrieve(extraction)              # Task 2
-report = analyze(result)                   # plain dict, ready to return from FastAPI
-
-for card in report["cards"]:               # most severe first
-    print(card["vuln_id"], card["severity"], card["in_kev"], card["generated_by"])
-    print(card["explanation"], card["impact"], card["mitigation"], card["citations"])
-print(report["warnings"], report["guardrail_log"], report["graph_used"])
+```bash
+python tests/eval_set/build_expected.py --diff   # optional: have the databases changed since expected.json?
+python tests/eval_set/run_eval.py                # pipeline: extract -> retrieve -> report (in-process)
+python tests/eval_set/run_eval.py --api http://localhost:8000   # same, through Task 4's POST /analyze
+python tests/eval_set/baseline.py --check-exists # Llama 3.1 8B alone, and which wrong IDs do not exist
+python tests/eval_set/make_charts.py             # PNG charts from the two summary CSVs
 ```
 
-- `analyze()` never crashes because Neo4j or Ollama is down. Without Neo4j it uses Task 2's records; without
-  Ollama every card uses the template text. `warnings` says which happened, so the UI can show it.
-- Each card has `generated_by`: `"llm"` (the answer passed every check) or `"template"` (built only from record
-  fields, after two rejected answers or when Ollama is off).
-- `guardrail_log` lists every rejected answer and why (invented CVE, link that is not a source, version that is
-  not a fix). Task 5 counts these.
-- For the API, open one Neo4j driver at start-up and pass it in: `analyze(result, driver=driver)`
-  (`from src.graph import connect`).
+- The first run fills Task 2's cache (slow without an `NVD_API_KEY`); later runs use the cache.
+- On macOS with the python.org installer, run "Install Certificates.command" once (or set `SSL_CERT_FILE` to
+  `certifi`'s bundle), otherwise EasyOCR cannot download its models and every screenshot reads as empty.
+- The Task 5 unit tests (no network or Ollama needed) run with the others in the **Tests** workflow.
 
-### Guardrails
+### Running it on GitHub Actions
 
-Every answer is checked before it is shown. A failed check is retried once with the problems listed; a second
-failure gives the template card.
+[`.github/workflows/eval.yml`](.github/workflows/eval.yml) runs the same evaluation on GitHub's runners, so no
+laptop has to stay on for two hours. Start it with **Actions → Task 5 evaluation → Run workflow** (the button
+appears once the file is on `main`), or from any branch with a tag:
 
-1. `cve_id` must be the vulnerability that was asked about.
-2. Any CVE, GHSA or PYSEC ID in the text must be that vulnerability, one of its aliases, or named in its summary.
-3. Citations that are not sources are removed; a link in the text that is not a source fails the check.
-4. Every version in the mitigation must be a real upgrade (a fixed version above the installed one, or the
-   recommended upgrade), and every version in the explanation or impact must be written in the summary.
-   Standards and scores such as "CVSS 3.1", "TLS 1.2" or "9.8" are not counted as versions.
-
-### Demo (proposal 4.3, step 3)
-
-```
-python scripts/demo_task3.py                   # Log4Shell: cards, guardrail log, Cypher for Neo4j Browser
-python scripts/demo_task3.py jinja2            # the pip-audit screenshot input
-python scripts/demo_task3.py --guardrail-demo  # first answer replaced by a simulated hallucination,
-                                               # to show the check rejecting it
+```bash
+git tag eval-2026-12-07 && git push origin eval-2026-12-07
 ```
 
-It uses Task 2's saved output in `tests/fixtures/t3/`, so it needs no internet. Run it once before the demo so
-the answers are cached.
-
-### Tests
-
-```
-python -m pytest                                          # unit tests: no Neo4j, Ollama or network
-python -m pytest -m live tests/integration/test_graph_live.py   # real Neo4j round trip, replacement and one real report
-```
-
-The unit tests use an in-memory graph that answers the same queries, and a fake model that reads the CONTEXT
-block or plays back bad answers (invented CVE, wrong version, foreign link, broken JSON, Ollama down). The live
-tests run the real Cypher on Neo4j Desktop or AuraDB and skip themselves if it isn't reachable.
+- Jobs: unit tests and cache warm-up (also runs `build_expected.py --diff`) → 6 parallel parts
+  (`--shard K/6`, pipeline then baseline) → one job that combines them (`--rescore`), draws the charts and
+  shows the summary table on the run page. Download the **eval-results** artifact to get the CSVs and PNGs.
+- Runners have no GPU: about a minute per report card, so the whole run takes about 1.5–2 hours.
+- Until Tasks 1 and 3 are on `main`, the workflow merges the `nibir` and `fouzi` branches first
+  (the `merge-branches` input; branches that no longer exist are skipped).
+- Optional: add the repository secret `NVD_API_KEY` (Settings → Secrets and variables → Actions).
+- To combine part-runs by hand: `python tests/eval_set/run_eval.py --rescore part1/ part2/ ...`
+  (same for `baseline.py`).

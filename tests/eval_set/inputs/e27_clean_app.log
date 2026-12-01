@@ -1,0 +1,4 @@
+2026-11-20 08:00:01,004 INFO  [scheduler] Nightly backup started
+2026-11-20 08:04:17,880 INFO  [scheduler] Backup finished: 412 files, 1.8 GB
+2026-11-20 08:04:18,002 WARN  [mailer] SMTP server slow to respond (2.4 s)
+2026-11-20 08:04:19,115 INFO  [scheduler] Next run at 2026-11-21 08:00

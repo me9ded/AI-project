@@ -1,0 +1,106 @@
+# Run the pytest suite on GitHub's runners instead of on our laptops.
+#
+# - unit:   every push (any branch) and every pull request to main. No network, about 5 seconds.
+# - live:   the checks against the real OSV.dev, NVD and KEV APIs (pytest -m live). Weekly, or by hand
+#           with "Run workflow" and "live" ticked. Answers can change as new advisories appear.
+# - merged: the unit tests after merging the task branches that are not on main yet (nibir, fouzi),
+#           so tests that need Task 1 or 3 also run. Only by hand: it installs CPU PyTorch for EasyOCR.
+#
+# Read the results in the Actions tab, or: gh run list --workflow tests.yml / gh run view --log-failed
+name: Tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Also run the live checks against the real APIs
+        type: boolean
+        default: false
+      merged:
+        description: Also run the tests with the task branches merged first
+        type: boolean
+        default: false
+      merge-branches:
+        description: Task branches to merge for the "merged" job
+        default: "nibir fouzi"
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC: live checks only
+
+concurrency:
+  group: tests-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  unit:
+    name: unit (${{ matrix.python }})
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]   # 3.11 is the project's version (proposal 3.1)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs --junitxml=pytest-report.xml | tee pytest-output.txt
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Unit tests, Python ${{ matrix.python }}"
+            echo '```'
+            tail -n 15 pytest-output.txt 2>/dev/null || echo "pytest did not run"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pytest-report-${{ matrix.python }}
+          path: pytest-report.xml
+          retention-days: 14
+
+  live:
+    name: live APIs
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NVD_API_KEY: ${{ secrets.NVD_API_KEY }}   # optional; without it NVD is slower
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Live checks
+        run: python -m pytest -m live -v
+
+  merged:
+    name: unit (task branches merged)
+    if: github.event_name == 'workflow_dispatch' && inputs.merged
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/eval-setup
+        with:
+          merge-branches: ${{ inputs.merge-branches }}
+      - name: Unit tests
+        run: python -m pytest -q -rs

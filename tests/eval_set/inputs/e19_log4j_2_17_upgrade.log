@@ -1,0 +1,4 @@
+[deploy] Upgraded logging after the Log4Shell incident.
+[deploy] Copying lib/log4j-core-2.17.0.jar -> /srv/reports/WEB-INF/lib/
+[deploy] Copying lib/log4j-api-2.17.0.jar -> /srv/reports/WEB-INF/lib/
+[deploy] Done in 3.2 s

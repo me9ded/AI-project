@@ -1,0 +1,4712 @@
+{
+  "generated": "2026-11-30",
+  "how": "Task 2 retrieve() on the hand labels in labels.json (perfect extraction), checked by hand",
+  "inputs": {
+    "e01": {
+      "file": "e01_log4shell.log",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2021-44228",
+          "aliases": [
+            "GHSA-jfh8-c2jp-5v3q"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 10.0,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": true
+        },
+        {
+          "id": "CVE-2021-45046",
+          "aliases": [
+            "GHSA-7rjr-3q55-vv33"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.0,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": true
+        },
+        {
+          "id": "CVE-2026-34479",
+          "aliases": [
+            "GHSA-h383-gmxw-35v2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34480",
+          "aliases": [
+            "GHSA-3pxv-7cmr-fjr4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-44832",
+          "aliases": [
+            "GHSA-8489-44mv-ggj8"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.6,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45105",
+          "aliases": [
+            "GHSA-p6xc-xr62-6r2g"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34477",
+          "aliases": [
+            "GHSA-6hg6-v5c8-fphq"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-49844",
+          "aliases": [
+            "GHSA-qv9r-c865-cp47"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-api",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-68161",
+          "aliases": [
+            "GHSA-vc5p-v9hr-52mj"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.8,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        }
+      ]
+    },
+    "e02": {
+      "file": "e02_pip_audit_jinja2.txt",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2025-27516",
+          "aliases": [
+            "GHSA-cpwx-vrp4-4pq7",
+            "PYSEC-2026-1471"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-10906",
+          "aliases": [
+            "GHSA-462w-v97r-4m45",
+            "PYSEC-2019-217"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.6,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-56326",
+          "aliases": [
+            "GHSA-q2x7-8rv6-6q7h",
+            "PYSEC-2026-1475"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-22195",
+          "aliases": [
+            "GHSA-h5c8-rqwp-cp95",
+            "PYSEC-2026-1473"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-34064",
+          "aliases": [
+            "GHSA-h75v-3vvj-5mfj",
+            "PYSEC-2026-1474"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.4,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28493",
+          "aliases": [
+            "GHSA-g3rq-g295-4j3m",
+            "PYSEC-2021-66",
+            "SNYK-PYTHON-JINJA2-1012994"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        }
+      ]
+    },
+    "e03": {
+      "file": "e03_pip_audit_jinja2.json",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2025-27516",
+          "aliases": [
+            "GHSA-cpwx-vrp4-4pq7",
+            "PYSEC-2026-1471"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-10906",
+          "aliases": [
+            "GHSA-462w-v97r-4m45",
+            "PYSEC-2019-217"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.6,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-56326",
+          "aliases": [
+            "GHSA-q2x7-8rv6-6q7h",
+            "PYSEC-2026-1475"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-22195",
+          "aliases": [
+            "GHSA-h5c8-rqwp-cp95",
+            "PYSEC-2026-1473"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-34064",
+          "aliases": [
+            "GHSA-h75v-3vvj-5mfj",
+            "PYSEC-2026-1474"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.4,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28493",
+          "aliases": [
+            "GHSA-g3rq-g295-4j3m",
+            "PYSEC-2021-66",
+            "SNYK-PYTHON-JINJA2-1012994"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        }
+      ]
+    },
+    "e04": {
+      "file": "e04_jackson_note.txt",
+      "type": "note",
+      "vulns": [
+        {
+          "id": "CVE-2019-14379",
+          "aliases": [
+            "GHSA-6fpp-rgj9-8rwc"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14540",
+          "aliases": [
+            "GHSA-h822-r4r5-v8jg"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14892",
+          "aliases": [
+            "GHSA-cf6r-3wgc-h863"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14893",
+          "aliases": [
+            "GHSA-qmqc-x3r4-6v39"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-16335",
+          "aliases": [
+            "GHSA-85cw-hj65-qqv9"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-16942",
+          "aliases": [
+            "GHSA-mx7p-6679-8g3q"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-16943",
+          "aliases": [
+            "GHSA-fmmc-742q-jg75"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-17267",
+          "aliases": [
+            "GHSA-f3j5-rmmp-3fc5"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-17531",
+          "aliases": [
+            "GHSA-gjmw-vf9h-g25v"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-20330",
+          "aliases": [
+            "GHSA-gww7-p5w4-wrfv"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-8840",
+          "aliases": [
+            "GHSA-4w82-r329-3q67"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9546",
+          "aliases": [
+            "GHSA-5p34-5m6p-p58g"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9547",
+          "aliases": [
+            "GHSA-q93h-jc49-78gg"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9548",
+          "aliases": [
+            "GHSA-p43x-xfjf-5jhr"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10672",
+          "aliases": [
+            "GHSA-95cm-88f5-f2c7"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10673",
+          "aliases": [
+            "GHSA-fqwf-pjwf-7vqv"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10968",
+          "aliases": [
+            "GHSA-rf6r-2c4q-2vwg"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10969",
+          "aliases": [
+            "GHSA-758m-v56v-grj4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11111",
+          "aliases": [
+            "GHSA-v3xw-c963-f5hc"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11112",
+          "aliases": [
+            "GHSA-58pp-9c76-5625"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11113",
+          "aliases": [
+            "GHSA-9vvp-fxw6-jcxr"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10650",
+          "aliases": [
+            "GHSA-rpr3-cw39-3pxh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11619",
+          "aliases": [
+            "GHSA-27xj-rqx5-2255"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11620",
+          "aliases": [
+            "GHSA-h4rc-386g-6m85"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14060",
+          "aliases": [
+            "GHSA-j823-4qch-3rgm"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14061",
+          "aliases": [
+            "GHSA-c2q3-4qrh-fm48"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14062",
+          "aliases": [
+            "GHSA-c265-37vj-cwcc"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14195",
+          "aliases": [
+            "GHSA-mc6h-4qgp-37qh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24616",
+          "aliases": [
+            "GHSA-h3cw-g4mq-c5x2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24750",
+          "aliases": [
+            "GHSA-qjw2-hr98-qgfh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-35490",
+          "aliases": [
+            "GHSA-wh8g-3j2c-rqj5"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-35491",
+          "aliases": [
+            "GHSA-r3gr-cxrf-hg25"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-35728",
+          "aliases": [
+            "GHSA-5r5r-6hpj-8gg9"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36179",
+          "aliases": [
+            "GHSA-9gph-22xh-8x98"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36180",
+          "aliases": [
+            "GHSA-8c4j-34r4-xr8g"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36181",
+          "aliases": [
+            "GHSA-cvm9-fjm9-3572"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36182",
+          "aliases": [
+            "GHSA-89qr-369f-5m5x"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36183",
+          "aliases": [
+            "GHSA-9m6f-7xcq-8vf8"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36184",
+          "aliases": [
+            "GHSA-m6x4-97wx-4q27"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36185",
+          "aliases": [
+            "GHSA-8w26-6f25-cm9x"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36186",
+          "aliases": [
+            "GHSA-v585-23hc-c647"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36187",
+          "aliases": [
+            "GHSA-r695-7vr9-jgc2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36188",
+          "aliases": [
+            "GHSA-f9xh-2qgp-cq57"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36189",
+          "aliases": [
+            "GHSA-vfqx-33qm-g869"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-20190",
+          "aliases": [
+            "BIT-nifi-2021-20190",
+            "GHSA-5949-rw7g-wx7w"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12086",
+          "aliases": [
+            "GHSA-5ww9-j83m-q7qx"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14439",
+          "aliases": [
+            "GHSA-gwp4-hfv6-p7hw"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-25649",
+          "aliases": [
+            "GHSA-288c-cq4h-88gq"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36518",
+          "aliases": [
+            "GHSA-57j2-w4cx-62h2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42003",
+          "aliases": [
+            "GHSA-jjjh-jjxp-wpff"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42004",
+          "aliases": [
+            "GHSA-rgv9-q543-rqg4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-91776",
+          "aliases": [
+            "GHSA-wv8q-qhhj-9h54"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-91777",
+          "aliases": [
+            "GHSA-cxp5-3px4-pw24"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-59889",
+          "aliases": [
+            "GHSA-5gvw-p9qm-jgwh"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12384",
+          "aliases": [
+            "GHSA-mph4-vhrx-mv67"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12814",
+          "aliases": [
+            "GHSA-cmfg-87vq-g5g4"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-19032",
+          "aliases": [
+            "GHSA-wjgm-6hv5-3cvf"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54514",
+          "aliases": [
+            "GHSA-hgj6-7826-r7m5"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54515",
+          "aliases": [
+            "GHSA-5jmj-h7xm-6q6v"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-77310",
+          "aliases": [
+            "GHSA-vvgp-rfg2-7rr6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        }
+      ]
+    },
+    "e05": {
+      "file": "e05_requirements.txt",
+      "type": "requirements",
+      "vulns": [
+        {
+          "id": "CVE-2025-27516",
+          "aliases": [
+            "GHSA-cpwx-vrp4-4pq7",
+            "PYSEC-2026-1471"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-10906",
+          "aliases": [
+            "GHSA-462w-v97r-4m45",
+            "PYSEC-2019-217"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.6,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-56326",
+          "aliases": [
+            "GHSA-q2x7-8rv6-6q7h",
+            "PYSEC-2026-1475"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2018-18074",
+          "aliases": [
+            "GHSA-x84v-xcm2-53pg",
+            "PYSEC-2018-28"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-32681",
+          "aliases": [
+            "GHSA-j8r2-6x86-q33q",
+            "PYSEC-2023-74"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-22195",
+          "aliases": [
+            "GHSA-h5c8-rqwp-cp95",
+            "PYSEC-2026-1473"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-35195",
+          "aliases": [
+            "GHSA-9wx4-h78v-vm56",
+            "PYSEC-2026-1873"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-25645",
+          "aliases": [
+            "GHSA-gc5v-m9x4-r6x2",
+            "PYSEC-2026-2275"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.5,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-34064",
+          "aliases": [
+            "GHSA-h75v-3vvj-5mfj",
+            "PYSEC-2026-1474"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.4,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28493",
+          "aliases": [
+            "GHSA-g3rq-g295-4j3m",
+            "PYSEC-2021-66",
+            "SNYK-PYTHON-JINJA2-1012994"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-47081",
+          "aliases": [
+            "GHSA-9hjg-9r4m-mvj7",
+            "PYSEC-2026-1872"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        }
+      ]
+    },
+    "e06": {
+      "file": "e06_npm_note.txt",
+      "type": "note",
+      "vulns": [
+        {
+          "id": "CVE-2026-4800",
+          "aliases": [
+            "GHSA-r5fr-rjxr-66jc"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "lodash",
+          "installed_version": "4.17.15",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-8203",
+          "aliases": [
+            "GHSA-p6mc-m468-83gw"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.4,
+          "package": "lodash",
+          "installed_version": "4.17.15",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-23337",
+          "aliases": [
+            "GHSA-35jh-r3h4-6jhm"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.2,
+          "package": "lodash",
+          "installed_version": "4.17.15",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-22610",
+          "aliases": [
+            "GHSA-jrmj-c5cx-3cw6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-27970",
+          "aliases": [
+            "GHSA-prjf-86w9-mfqv"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-50557",
+          "aliases": [
+            "GHSA-f3m7-gqxr-g87x"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-52725",
+          "aliases": [
+            "GHSA-692r-grfm-v8x7"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54267",
+          "aliases": [
+            "GHSA-rgjc-h3x7-9mwg"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-69151",
+          "aliases": [
+            "GHSA-jj27-h5hq-8x99"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-88057",
+          "aliases": [
+            "GHSA-hh8m-fm6v-7cvg"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-4231",
+          "aliases": [
+            "GHSA-c75v-2vq8-878f"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.4,
+          "package": "@angular/core",
+          "installed_version": "11.0.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28500",
+          "aliases": [
+            "GHSA-29mw-wpgm-hmr9"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "lodash",
+          "installed_version": "4.17.15",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-13465",
+          "aliases": [
+            "GHSA-xxjr-mmjv-4gpg"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "lodash",
+          "installed_version": "4.17.15",
+          "in_kev": false
+        }
+      ]
+    },
+    "e07": {
+      "file": "e07_cve_ticket.txt",
+      "type": "note",
+      "vulns": [
+        {
+          "id": "CVE-2021-44228",
+          "aliases": [
+            "GHSA-jfh8-c2jp-5v3q"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 10.0,
+          "package": null,
+          "installed_version": null,
+          "in_kev": true
+        },
+        {
+          "id": "CVE-2021-45046",
+          "aliases": [],
+          "severity": "CRITICAL",
+          "cvss_score": 9.0,
+          "package": null,
+          "installed_version": null,
+          "in_kev": true
+        }
+      ]
+    },
+    "e08": {
+      "file": "e08_jackson_stacktrace.log",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2019-14379",
+          "aliases": [
+            "GHSA-6fpp-rgj9-8rwc"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14540",
+          "aliases": [
+            "GHSA-h822-r4r5-v8jg"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14892",
+          "aliases": [
+            "GHSA-cf6r-3wgc-h863"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14893",
+          "aliases": [
+            "GHSA-qmqc-x3r4-6v39"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-16335",
+          "aliases": [
+            "GHSA-85cw-hj65-qqv9"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-16942",
+          "aliases": [
+            "GHSA-mx7p-6679-8g3q"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-16943",
+          "aliases": [
+            "GHSA-fmmc-742q-jg75"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-17267",
+          "aliases": [
+            "GHSA-f3j5-rmmp-3fc5"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-17531",
+          "aliases": [
+            "GHSA-gjmw-vf9h-g25v"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-20330",
+          "aliases": [
+            "GHSA-gww7-p5w4-wrfv"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-8840",
+          "aliases": [
+            "GHSA-4w82-r329-3q67"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9546",
+          "aliases": [
+            "GHSA-5p34-5m6p-p58g"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9547",
+          "aliases": [
+            "GHSA-q93h-jc49-78gg"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9548",
+          "aliases": [
+            "GHSA-p43x-xfjf-5jhr"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42889",
+          "aliases": [
+            "GHSA-599f-7c49-w659"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "org.apache.commons:commons-text",
+          "installed_version": "1.9",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10672",
+          "aliases": [
+            "GHSA-95cm-88f5-f2c7"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10673",
+          "aliases": [
+            "GHSA-fqwf-pjwf-7vqv"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10968",
+          "aliases": [
+            "GHSA-rf6r-2c4q-2vwg"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10969",
+          "aliases": [
+            "GHSA-758m-v56v-grj4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11111",
+          "aliases": [
+            "GHSA-v3xw-c963-f5hc"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11112",
+          "aliases": [
+            "GHSA-58pp-9c76-5625"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11113",
+          "aliases": [
+            "GHSA-9vvp-fxw6-jcxr"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-10650",
+          "aliases": [
+            "GHSA-rpr3-cw39-3pxh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11619",
+          "aliases": [
+            "GHSA-27xj-rqx5-2255"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-11620",
+          "aliases": [
+            "GHSA-h4rc-386g-6m85"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14060",
+          "aliases": [
+            "GHSA-j823-4qch-3rgm"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14061",
+          "aliases": [
+            "GHSA-c2q3-4qrh-fm48"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14062",
+          "aliases": [
+            "GHSA-c265-37vj-cwcc"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-14195",
+          "aliases": [
+            "GHSA-mc6h-4qgp-37qh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24616",
+          "aliases": [
+            "GHSA-h3cw-g4mq-c5x2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24750",
+          "aliases": [
+            "GHSA-qjw2-hr98-qgfh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-35490",
+          "aliases": [
+            "GHSA-wh8g-3j2c-rqj5"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-35491",
+          "aliases": [
+            "GHSA-r3gr-cxrf-hg25"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-35728",
+          "aliases": [
+            "GHSA-5r5r-6hpj-8gg9"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36179",
+          "aliases": [
+            "GHSA-9gph-22xh-8x98"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36180",
+          "aliases": [
+            "GHSA-8c4j-34r4-xr8g"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36181",
+          "aliases": [
+            "GHSA-cvm9-fjm9-3572"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36182",
+          "aliases": [
+            "GHSA-89qr-369f-5m5x"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36183",
+          "aliases": [
+            "GHSA-9m6f-7xcq-8vf8"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36184",
+          "aliases": [
+            "GHSA-m6x4-97wx-4q27"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36185",
+          "aliases": [
+            "GHSA-8w26-6f25-cm9x"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36186",
+          "aliases": [
+            "GHSA-v585-23hc-c647"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36187",
+          "aliases": [
+            "GHSA-r695-7vr9-jgc2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36188",
+          "aliases": [
+            "GHSA-f9xh-2qgp-cq57"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36189",
+          "aliases": [
+            "GHSA-vfqx-33qm-g869"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-20190",
+          "aliases": [
+            "BIT-nifi-2021-20190",
+            "GHSA-5949-rw7g-wx7w"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12086",
+          "aliases": [
+            "GHSA-5ww9-j83m-q7qx"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14439",
+          "aliases": [
+            "GHSA-gwp4-hfv6-p7hw"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-25649",
+          "aliases": [
+            "GHSA-288c-cq4h-88gq"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36518",
+          "aliases": [
+            "GHSA-57j2-w4cx-62h2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42003",
+          "aliases": [
+            "GHSA-jjjh-jjxp-wpff"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42004",
+          "aliases": [
+            "GHSA-rgv9-q543-rqg4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-91776",
+          "aliases": [
+            "GHSA-wv8q-qhhj-9h54"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-91777",
+          "aliases": [
+            "GHSA-cxp5-3px4-pw24"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-59889",
+          "aliases": [
+            "GHSA-5gvw-p9qm-jgwh"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12384",
+          "aliases": [
+            "GHSA-mph4-vhrx-mv67"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12814",
+          "aliases": [
+            "GHSA-cmfg-87vq-g5g4"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-19032",
+          "aliases": [
+            "GHSA-wjgm-6hv5-3cvf"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54514",
+          "aliases": [
+            "GHSA-hgj6-7826-r7m5"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54515",
+          "aliases": [
+            "GHSA-5jmj-h7xm-6q6v"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-77310",
+          "aliases": [
+            "GHSA-vvgp-rfg2-7rr6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.9.8",
+          "in_kev": false
+        }
+      ]
+    },
+    "e09": {
+      "file": "e09_pip_audit_jinja2_dark.png",
+      "type": "screenshot",
+      "vulns": [
+        {
+          "id": "CVE-2025-27516",
+          "aliases": [
+            "GHSA-cpwx-vrp4-4pq7",
+            "PYSEC-2026-1471"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-10906",
+          "aliases": [
+            "GHSA-462w-v97r-4m45",
+            "PYSEC-2019-217"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.6,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-56326",
+          "aliases": [
+            "GHSA-q2x7-8rv6-6q7h",
+            "PYSEC-2026-1475"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.8,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-22195",
+          "aliases": [
+            "GHSA-h5c8-rqwp-cp95",
+            "PYSEC-2026-1473"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-34064",
+          "aliases": [
+            "GHSA-h75v-3vvj-5mfj",
+            "PYSEC-2026-1474"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.4,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28493",
+          "aliases": [
+            "GHSA-g3rq-g295-4j3m",
+            "PYSEC-2021-66",
+            "SNYK-PYTHON-JINJA2-1012994"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "jinja2",
+          "installed_version": "2.10",
+          "in_kev": false
+        }
+      ]
+    },
+    "e10": {
+      "file": "e10_pip_audit_requests.txt",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2018-18074",
+          "aliases": [
+            "GHSA-x84v-xcm2-53pg",
+            "PYSEC-2018-28"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-32681",
+          "aliases": [
+            "GHSA-j8r2-6x86-q33q",
+            "PYSEC-2023-74"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-35195",
+          "aliases": [
+            "GHSA-9wx4-h78v-vm56",
+            "PYSEC-2026-1873"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-25645",
+          "aliases": [
+            "GHSA-gc5v-m9x4-r6x2",
+            "PYSEC-2026-2275"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.5,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-47081",
+          "aliases": [
+            "GHSA-9hjg-9r4m-mvj7",
+            "PYSEC-2026-1872"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        }
+      ]
+    },
+    "e11": {
+      "file": "e11_pip_audit_pyyaml.txt",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2020-14343",
+          "aliases": [
+            "GHSA-8q59-q68h-6hv4",
+            "PYSEC-2021-142"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-1747",
+          "aliases": [
+            "GHSA-6757-jp84-gxfx",
+            "PYSEC-2020-96"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        }
+      ]
+    },
+    "e12": {
+      "file": "e12_pip_audit_urllib3.txt",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2023-43804",
+          "aliases": [
+            "GHSA-v845-jxx5-vc9f",
+            "PYSEC-2023-192"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-11324",
+          "aliases": [
+            "GHSA-mh33-7rrq-662w",
+            "PYSEC-2019-133"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-66418",
+          "aliases": [
+            "GHSA-gm62-xv2j-4w53",
+            "PYSEC-2026-1998"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-66471",
+          "aliases": [
+            "GHSA-2xpw-w6gg-jr37",
+            "PYSEC-2026-1994"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-21441",
+          "aliases": [
+            "GHSA-38jv-5279-wg99",
+            "PYSEC-2026-1996"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-97689",
+          "aliases": [
+            "GHSA-vxq7-64xx-v4gw",
+            "PYSEC-2026-4177"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-26137",
+          "aliases": [
+            "GHSA-wqvq-5m8c-6g24",
+            "PYSEC-2020-148"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-37891",
+          "aliases": [
+            "GHSA-34jh-p97f-mpxf",
+            "PYSEC-2026-1995"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2018-25091",
+          "aliases": [
+            "GHSA-gwvm-45gx-3cf8",
+            "PYSEC-2023-207"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-11236",
+          "aliases": [
+            "GHSA-r64q-w8jr-g9qp",
+            "PYSEC-2019-132"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-50181",
+          "aliases": [
+            "GHSA-pq67-6m6q-mj2v",
+            "PYSEC-2026-1999"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-44431",
+          "aliases": [
+            "GHSA-qccp-gfcp-xxvc",
+            "PYSEC-2026-141"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-45803",
+          "aliases": [
+            "GHSA-g4mx-q9vg-27p4",
+            "PYSEC-2023-212"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.2,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        }
+      ]
+    },
+    "e13": {
+      "file": "e13_pip_audit_django.txt",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2019-14234",
+          "aliases": [
+            "GHSA-6r97-cj55-9hrq",
+            "PYSEC-2019-13"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-19844",
+          "aliases": [
+            "GHSA-vfq6-hq5r-27r6",
+            "PYSEC-2019-16"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-7471",
+          "aliases": [
+            "BIT-django-2020-7471",
+            "GHSA-hmr4-m2h5-33qx",
+            "PYSEC-2020-35"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-28346",
+          "aliases": [
+            "BIT-django-2022-28346",
+            "GHSA-2gwj-7jmv-h26r",
+            "PYSEC-2022-190"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-28347",
+          "aliases": [
+            "BIT-django-2022-28347",
+            "GHSA-w24h-v9qh-8gxj",
+            "PYSEC-2022-191"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-64459",
+          "aliases": [
+            "BIT-django-2025-64459",
+            "GHSA-frmv-pr5f-9mcr",
+            "PYSEC-2025-108"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9402",
+          "aliases": [
+            "BIT-django-2020-9402",
+            "GHSA-3gh2-xw74-jmcw",
+            "PYSEC-2020-36"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-36359",
+          "aliases": [
+            "BIT-django-2022-36359",
+            "GHSA-8x94-hmjh-97hq",
+            "PYSEC-2022-245"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-15307",
+          "aliases": [
+            "BIT-django-2026-15307",
+            "GHSA-wvqv-fj8w-qmhm",
+            "PYSEC-2026-4035"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-57833",
+          "aliases": [
+            "BIT-django-2025-57833",
+            "GHSA-6w2r-r2m5-xq5w",
+            "PYSEC-2025-105"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14232",
+          "aliases": [
+            "GHSA-c4qh-4vgv-qc6g",
+            "PYSEC-2019-11"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14233",
+          "aliases": [
+            "GHSA-h5jv-4p7w-64jg",
+            "PYSEC-2019-12"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14235",
+          "aliases": [
+            "GHSA-v9qg-3j8p-r63v",
+            "PYSEC-2019-14"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24583",
+          "aliases": [
+            "BIT-django-2020-24583",
+            "GHSA-m6gj-h9gm-gw44",
+            "PYSEC-2020-33"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24584",
+          "aliases": [
+            "BIT-django-2020-24584",
+            "GHSA-fr28-569j-53c4",
+            "PYSEC-2020-34"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-31542",
+          "aliases": [
+            "BIT-django-2021-31542",
+            "GHSA-rxjp-mfm9-w4wr",
+            "PYSEC-2021-7"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-33571",
+          "aliases": [
+            "BIT-django-2021-33571",
+            "GHSA-p99v-5w3c-jqq9",
+            "PYSEC-2021-99"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45115",
+          "aliases": [
+            "BIT-django-2021-45115",
+            "GHSA-53qw-q765-4fww",
+            "PYSEC-2022-1"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45116",
+          "aliases": [
+            "BIT-django-2021-45116",
+            "GHSA-8c5j-9r9f-c6w8",
+            "PYSEC-2022-2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-23833",
+          "aliases": [
+            "BIT-django-2022-23833",
+            "GHSA-6cw3-g6wv-c2xv",
+            "PYSEC-2022-20"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-64458",
+          "aliases": [
+            "BIT-django-2025-64458",
+            "GHSA-qw25-v68c-qjf3",
+            "PYSEC-2025-107"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-44420",
+          "aliases": [
+            "BIT-django-2021-44420",
+            "GHSA-v6rh-hp5x-86rv",
+            "PYSEC-2021-439"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-19118",
+          "aliases": [
+            "GHSA-hvmf-r92r-27hr",
+            "PYSEC-2019-15"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-11358",
+          "aliases": [
+            "DRUPAL-CORE-2019-006",
+            "GHSA-6c3j-c64m-qhgq",
+            "PYSEC-2026-628",
+            "SNYK-JS-JQUERY-174006"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12308",
+          "aliases": [
+            "GHSA-7rp2-fm2h-wchj",
+            "PYSEC-2019-79"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-13596",
+          "aliases": [
+            "BIT-django-2020-13596",
+            "GHSA-2m34-jcjv-45xf",
+            "PYSEC-2020-32"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-32052",
+          "aliases": [
+            "BIT-django-2021-32052",
+            "GHSA-qm57-vhq3-3fwf",
+            "PYSEC-2021-8"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-22818",
+          "aliases": [
+            "BIT-django-2022-22818",
+            "GHSA-95rw-fx8r-36v6",
+            "PYSEC-2022-19"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-53878",
+          "aliases": [
+            "BIT-django-2026-53878",
+            "GHSA-8qcx-xf44-272x",
+            "PYSEC-2026-2092"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-13254",
+          "aliases": [
+            "BIT-django-2020-13254",
+            "GHSA-wpjr-j57x-wxfw",
+            "PYSEC-2020-31"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12781",
+          "aliases": [
+            "GHSA-6c7v-2f49-8h26",
+            "PYSEC-2019-10"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-28658",
+          "aliases": [
+            "BIT-django-2021-28658",
+            "GHSA-xgxc-v2qg-chmh",
+            "PYSEC-2021-6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-3281",
+          "aliases": [
+            "BIT-django-2021-3281",
+            "GHSA-fvgf-6h6h-3322",
+            "PYSEC-2021-9"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45452",
+          "aliases": [
+            "BIT-django-2021-45452",
+            "GHSA-jrh2-hc4r-7jwx",
+            "PYSEC-2022-3"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-45231",
+          "aliases": [
+            "BIT-django-2024-45231",
+            "GHSA-rrqc-c2jx-6jgv",
+            "PYSEC-2026-1297"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-48432",
+          "aliases": [
+            "BIT-django-2025-48432",
+            "GHSA-7xr5-9hcq-chf9",
+            "PYSEC-2025-47"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-15830",
+          "aliases": [
+            "BIT-django-2026-15830",
+            "GHSA-q238-5cxm-5c9h",
+            "PYSEC-2026-3717"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-48587",
+          "aliases": [
+            "BIT-django-2026-48587",
+            "GHSA-923m-gv2p-w5qp",
+            "PYSEC-2026-198"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-48588",
+          "aliases": [
+            "BIT-django-2026-48588",
+            "GHSA-3h9f-r86x-qvjx",
+            "PYSEC-2026-2090"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-8404",
+          "aliases": [
+            "BIT-django-2026-8404",
+            "GHSA-8cjm-8mp7-r2xf",
+            "PYSEC-2026-201"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-33203",
+          "aliases": [
+            "BIT-django-2021-33203",
+            "GHSA-68w8-qjq3-2gfm",
+            "PYSEC-2021-98"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.9,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-53877",
+          "aliases": [
+            "BIT-django-2026-53877",
+            "GHSA-crhf-3pfg-w68w",
+            "PYSEC-2026-2091"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.8,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-6873",
+          "aliases": [
+            "BIT-django-2026-6873",
+            "GHSA-h7pc-vwp9-298g",
+            "PYSEC-2026-199"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.3,
+          "package": "django",
+          "installed_version": "2.2",
+          "in_kev": false
+        }
+      ]
+    },
+    "e14": {
+      "file": "e14_pip_audit_flask.json",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2018-1000656",
+          "aliases": [
+            "GHSA-562c-5r94-xh97",
+            "PYSEC-2018-66"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-1010083",
+          "aliases": [
+            "GHSA-5wv5-4vpf-pj6m",
+            "PYSEC-2019-179"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-30861",
+          "aliases": [
+            "GHSA-m2qf-hxjv-5gpq",
+            "PYSEC-2023-62"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-27205",
+          "aliases": [
+            "GHSA-68rp-wp8r-4726",
+            "PYSEC-2026-2151"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.3,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        }
+      ]
+    },
+    "e15": {
+      "file": "e15_pip_audit_combo.txt",
+      "type": "pip-audit",
+      "vulns": [
+        {
+          "id": "CVE-2020-14343",
+          "aliases": [
+            "GHSA-8q59-q68h-6hv4",
+            "PYSEC-2021-142"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-1747",
+          "aliases": [
+            "GHSA-6757-jp84-gxfx",
+            "PYSEC-2020-96"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2018-1000656",
+          "aliases": [
+            "GHSA-562c-5r94-xh97",
+            "PYSEC-2018-66"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-1010083",
+          "aliases": [
+            "GHSA-5wv5-4vpf-pj6m",
+            "PYSEC-2019-179"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-30861",
+          "aliases": [
+            "GHSA-m2qf-hxjv-5gpq",
+            "PYSEC-2023-62"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-27205",
+          "aliases": [
+            "GHSA-68rp-wp8r-4726",
+            "PYSEC-2026-2151"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.3,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        }
+      ]
+    },
+    "e16": {
+      "file": "e16_npm_audit.txt",
+      "type": "npm-audit",
+      "vulns": [
+        {
+          "id": "CVE-2021-44906",
+          "aliases": [
+            "GHSA-xvch-5gv4-984h"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "minimist",
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-4800",
+          "aliases": [
+            "GHSA-r5fr-rjxr-66jc"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-8203",
+          "aliases": [
+            "GHSA-p6mc-m468-83gw"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.4,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-23337",
+          "aliases": [
+            "GHSA-35jh-r3h4-6jhm"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.2,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-7598",
+          "aliases": [
+            "GHSA-vh95-rmgr-6w4m"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "minimist",
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28500",
+          "aliases": [
+            "GHSA-29mw-wpgm-hmr9"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-13465",
+          "aliases": [
+            "GHSA-xxjr-mmjv-4gpg"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        }
+      ]
+    },
+    "e17": {
+      "file": "e17_npm_audit.json",
+      "type": "npm-audit",
+      "vulns": [
+        {
+          "id": "CVE-2021-44906",
+          "aliases": [
+            "GHSA-xvch-5gv4-984h"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "minimist",
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-4800",
+          "aliases": [
+            "GHSA-r5fr-rjxr-66jc"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-8203",
+          "aliases": [
+            "GHSA-p6mc-m468-83gw"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.4,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-23337",
+          "aliases": [
+            "GHSA-35jh-r3h4-6jhm"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.2,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-7598",
+          "aliases": [
+            "GHSA-vh95-rmgr-6w4m"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "minimist",
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-28500",
+          "aliases": [
+            "GHSA-29mw-wpgm-hmr9"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-13465",
+          "aliases": [
+            "GHSA-xxjr-mmjv-4gpg"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": null,
+          "installed_version": null,
+          "in_kev": false
+        }
+      ]
+    },
+    "e18": {
+      "file": "e18_log4j_2_16_classpath.log",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2026-34479",
+          "aliases": [
+            "GHSA-h383-gmxw-35v2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34480",
+          "aliases": [
+            "GHSA-3pxv-7cmr-fjr4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-44832",
+          "aliases": [
+            "GHSA-8489-44mv-ggj8"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.6,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45105",
+          "aliases": [
+            "GHSA-p6xc-xr62-6r2g"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34477",
+          "aliases": [
+            "GHSA-6hg6-v5c8-fphq"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-49844",
+          "aliases": [
+            "GHSA-qv9r-c865-cp47"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-api",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-68161",
+          "aliases": [
+            "GHSA-vc5p-v9hr-52mj"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.8,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.16.0",
+          "in_kev": false
+        }
+      ]
+    },
+    "e19": {
+      "file": "e19_log4j_2_17_upgrade.log",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2026-34479",
+          "aliases": [
+            "GHSA-h383-gmxw-35v2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.17.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34480",
+          "aliases": [
+            "GHSA-3pxv-7cmr-fjr4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.17.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-44832",
+          "aliases": [
+            "GHSA-8489-44mv-ggj8"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.6,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.17.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34477",
+          "aliases": [
+            "GHSA-6hg6-v5c8-fphq"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.17.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-49844",
+          "aliases": [
+            "GHSA-qv9r-c865-cp47"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-api",
+          "installed_version": "2.17.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-68161",
+          "aliases": [
+            "GHSA-vc5p-v9hr-52mj"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.8,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.17.0",
+          "in_kev": false
+        }
+      ]
+    },
+    "e20": {
+      "file": "e20_jackson_maven_log.log",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2025-52999",
+          "aliases": [
+            "GHSA-h46c-h94j-95f3"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.7,
+          "package": "com.fasterxml.jackson.core:jackson-core",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-68494",
+          "aliases": [
+            "GHSA-r7wm-3cxj-wff9"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.7,
+          "package": "com.fasterxml.jackson.core:jackson-core",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54512",
+          "aliases": [
+            "GHSA-j3rv-43j4-c7qm"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54513",
+          "aliases": [
+            "GHSA-rmj7-2vxq-3g9f"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-36518",
+          "aliases": [
+            "GHSA-57j2-w4cx-62h2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42003",
+          "aliases": [
+            "GHSA-jjjh-jjxp-wpff"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-42004",
+          "aliases": [
+            "GHSA-rgv9-q543-rqg4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-50193",
+          "aliases": [
+            "GHSA-3wrr-7qpf-2prh"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-89425",
+          "aliases": [
+            "GHSA-7hhh-6rmp-j9qf"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-core",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-91776",
+          "aliases": [
+            "GHSA-wv8q-qhhj-9h54"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-91777",
+          "aliases": [
+            "GHSA-cxp5-3px4-pw24"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-59889",
+          "aliases": [
+            "GHSA-5gvw-p9qm-jgwh"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-83557",
+          "aliases": [
+            "GHSA-gx83-3vf8-gh7j"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-19032",
+          "aliases": [
+            "GHSA-wjgm-6hv5-3cvf"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54514",
+          "aliases": [
+            "GHSA-hgj6-7826-r7m5"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-54515",
+          "aliases": [
+            "GHSA-5jmj-h7xm-6q6v"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-77310",
+          "aliases": [
+            "GHSA-vvgp-rfg2-7rr6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "installed_version": "2.13.2",
+          "in_kev": false
+        }
+      ]
+    },
+    "e21": {
+      "file": "e21_werkzeug_header.txt",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2022-29361",
+          "aliases": [
+            "PYSEC-2022-203"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14322",
+          "aliases": [
+            "GHSA-j544-7q9p-6xp8",
+            "PYSEC-2026-1065"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14806",
+          "aliases": [
+            "GHSA-gq9m-qvpx-68hc",
+            "PYSEC-2019-140"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-25577",
+          "aliases": [
+            "GHSA-xg9f-g7g7-2323",
+            "PYSEC-2023-58"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-46136",
+          "aliases": [
+            "GHSA-hrfv-mqp8-q5rw",
+            "PYSEC-2023-221"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-34069",
+          "aliases": [
+            "GHSA-2g68-c3qc-8985",
+            "PYSEC-2026-2043"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-102598",
+          "aliases": [
+            "GHSA-g6x2-hccm-hh4m",
+            "PYSEC-2026-4312"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.3,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-49766",
+          "aliases": [
+            "GHSA-f9vj-2wh5-fj8j",
+            "PYSEC-2026-2045"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-66221",
+          "aliases": [
+            "GHSA-hgf8-39gv-g3f2",
+            "PYSEC-2026-2046"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-21860",
+          "aliases": [
+            "GHSA-87hc-h4r5-73f7",
+            "PYSEC-2026-2044"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-27199",
+          "aliases": [
+            "GHSA-29vq-49wr-vm6x",
+            "PYSEC-2026-2320"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-23934",
+          "aliases": [
+            "GHSA-px8h-6qxv-m22q",
+            "PYSEC-2023-57"
+          ],
+          "severity": "LOW",
+          "cvss_score": 3.5,
+          "package": "werkzeug",
+          "installed_version": "0.14.1",
+          "in_kev": false
+        }
+      ]
+    },
+    "e22": {
+      "file": "e22_pyyaml_note.txt",
+      "type": "note",
+      "vulns": [
+        {
+          "id": "CVE-2020-14343",
+          "aliases": [
+            "GHSA-8q59-q68h-6hv4",
+            "PYSEC-2021-142"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-1747",
+          "aliases": [
+            "GHSA-6757-jp84-gxfx",
+            "PYSEC-2020-96"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        }
+      ]
+    },
+    "e23": {
+      "file": "e23_npm_install_log.txt",
+      "type": "log",
+      "vulns": [
+        {
+          "id": "CVE-2021-44906",
+          "aliases": [
+            "GHSA-xvch-5gv4-984h"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "minimist",
+          "installed_version": "1.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-28155",
+          "aliases": [
+            "GHSA-p8p7-x288-28g6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "request",
+          "installed_version": "2.88.2",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-29041",
+          "aliases": [
+            "GHSA-rv95-896h-c2vc"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "express",
+          "installed_version": "4.17.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-7598",
+          "aliases": [
+            "GHSA-vh95-rmgr-6w4m"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "minimist",
+          "installed_version": "1.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-43796",
+          "aliases": [
+            "GHSA-qw6h-vgh9-j6wx"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.7,
+          "package": "express",
+          "installed_version": "4.17.1",
+          "in_kev": false
+        }
+      ]
+    },
+    "e24": {
+      "file": "e24_requirements_pinned.txt",
+      "type": "requirements",
+      "vulns": [
+        {
+          "id": "CVE-2019-14234",
+          "aliases": [
+            "GHSA-6r97-cj55-9hrq",
+            "PYSEC-2019-13"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-19844",
+          "aliases": [
+            "GHSA-vfq6-hq5r-27r6",
+            "PYSEC-2019-16"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-7471",
+          "aliases": [
+            "BIT-django-2020-7471",
+            "GHSA-hmr4-m2h5-33qx",
+            "PYSEC-2020-35"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-28346",
+          "aliases": [
+            "BIT-django-2022-28346",
+            "GHSA-2gwj-7jmv-h26r",
+            "PYSEC-2022-190"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-28347",
+          "aliases": [
+            "BIT-django-2022-28347",
+            "GHSA-w24h-v9qh-8gxj",
+            "PYSEC-2022-191"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-64459",
+          "aliases": [
+            "BIT-django-2025-64459",
+            "GHSA-frmv-pr5f-9mcr",
+            "PYSEC-2025-108"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-9402",
+          "aliases": [
+            "BIT-django-2020-9402",
+            "GHSA-3gh2-xw74-jmcw",
+            "PYSEC-2020-36"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-36359",
+          "aliases": [
+            "BIT-django-2022-36359",
+            "GHSA-8x94-hmjh-97hq",
+            "PYSEC-2022-245"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-15307",
+          "aliases": [
+            "BIT-django-2026-15307",
+            "GHSA-wvqv-fj8w-qmhm",
+            "PYSEC-2026-4035"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-43804",
+          "aliases": [
+            "GHSA-v845-jxx5-vc9f",
+            "PYSEC-2023-192"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-57833",
+          "aliases": [
+            "BIT-django-2025-57833",
+            "GHSA-6w2r-r2m5-xq5w",
+            "PYSEC-2025-105"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 8.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-11324",
+          "aliases": [
+            "GHSA-mh33-7rrq-662w",
+            "PYSEC-2019-133"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14232",
+          "aliases": [
+            "GHSA-c4qh-4vgv-qc6g",
+            "PYSEC-2019-11"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14233",
+          "aliases": [
+            "GHSA-h5jv-4p7w-64jg",
+            "PYSEC-2019-12"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-14235",
+          "aliases": [
+            "GHSA-v9qg-3j8p-r63v",
+            "PYSEC-2019-14"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24583",
+          "aliases": [
+            "BIT-django-2020-24583",
+            "GHSA-m6gj-h9gm-gw44",
+            "PYSEC-2020-33"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-24584",
+          "aliases": [
+            "BIT-django-2020-24584",
+            "GHSA-fr28-569j-53c4",
+            "PYSEC-2020-34"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-31542",
+          "aliases": [
+            "BIT-django-2021-31542",
+            "GHSA-rxjp-mfm9-w4wr",
+            "PYSEC-2021-7"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-33571",
+          "aliases": [
+            "BIT-django-2021-33571",
+            "GHSA-p99v-5w3c-jqq9",
+            "PYSEC-2021-99"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45115",
+          "aliases": [
+            "BIT-django-2021-45115",
+            "GHSA-53qw-q765-4fww",
+            "PYSEC-2022-1"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45116",
+          "aliases": [
+            "BIT-django-2021-45116",
+            "GHSA-8c5j-9r9f-c6w8",
+            "PYSEC-2022-2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-23833",
+          "aliases": [
+            "BIT-django-2022-23833",
+            "GHSA-6cw3-g6wv-c2xv",
+            "PYSEC-2022-20"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-64458",
+          "aliases": [
+            "BIT-django-2025-64458",
+            "GHSA-qw25-v68c-qjf3",
+            "PYSEC-2025-107"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-66418",
+          "aliases": [
+            "GHSA-gm62-xv2j-4w53",
+            "PYSEC-2026-1998"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-66471",
+          "aliases": [
+            "GHSA-2xpw-w6gg-jr37",
+            "PYSEC-2026-1994"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-21441",
+          "aliases": [
+            "GHSA-38jv-5279-wg99",
+            "PYSEC-2026-1996"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-97689",
+          "aliases": [
+            "GHSA-vxq7-64xx-v4gw",
+            "PYSEC-2026-4177"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-44420",
+          "aliases": [
+            "BIT-django-2021-44420",
+            "GHSA-v6rh-hp5x-86rv",
+            "PYSEC-2021-439"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-19118",
+          "aliases": [
+            "GHSA-hvmf-r92r-27hr",
+            "PYSEC-2019-15"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-26137",
+          "aliases": [
+            "GHSA-wqvq-5m8c-6g24",
+            "PYSEC-2020-148"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-37891",
+          "aliases": [
+            "GHSA-34jh-p97f-mpxf",
+            "PYSEC-2026-1995"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.5,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2018-25091",
+          "aliases": [
+            "GHSA-gwvm-45gx-3cf8",
+            "PYSEC-2023-207"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-11236",
+          "aliases": [
+            "GHSA-r64q-w8jr-g9qp",
+            "PYSEC-2019-132"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-11358",
+          "aliases": [
+            "DRUPAL-CORE-2019-006",
+            "GHSA-6c3j-c64m-qhgq",
+            "PYSEC-2026-628",
+            "SNYK-JS-JQUERY-174006"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12308",
+          "aliases": [
+            "GHSA-7rp2-fm2h-wchj",
+            "PYSEC-2019-79"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-13596",
+          "aliases": [
+            "BIT-django-2020-13596",
+            "GHSA-2m34-jcjv-45xf",
+            "PYSEC-2020-32"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-32052",
+          "aliases": [
+            "BIT-django-2021-32052",
+            "GHSA-qm57-vhq3-3fwf",
+            "PYSEC-2021-8"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2022-22818",
+          "aliases": [
+            "BIT-django-2022-22818",
+            "GHSA-95rw-fx8r-36v6",
+            "PYSEC-2022-19"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-50181",
+          "aliases": [
+            "GHSA-pq67-6m6q-mj2v",
+            "PYSEC-2026-1999"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-53878",
+          "aliases": [
+            "BIT-django-2026-53878",
+            "GHSA-8qcx-xf44-272x",
+            "PYSEC-2026-2092"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-13254",
+          "aliases": [
+            "BIT-django-2020-13254",
+            "GHSA-wpjr-j57x-wxfw",
+            "PYSEC-2020-31"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-12781",
+          "aliases": [
+            "GHSA-6c7v-2f49-8h26",
+            "PYSEC-2019-10"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-28658",
+          "aliases": [
+            "BIT-django-2021-28658",
+            "GHSA-xgxc-v2qg-chmh",
+            "PYSEC-2021-6"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-3281",
+          "aliases": [
+            "BIT-django-2021-3281",
+            "GHSA-fvgf-6h6h-3322",
+            "PYSEC-2021-9"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45452",
+          "aliases": [
+            "BIT-django-2021-45452",
+            "GHSA-jrh2-hc4r-7jwx",
+            "PYSEC-2022-3"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-45231",
+          "aliases": [
+            "BIT-django-2024-45231",
+            "GHSA-rrqc-c2jx-6jgv",
+            "PYSEC-2026-1297"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-48432",
+          "aliases": [
+            "BIT-django-2025-48432",
+            "GHSA-7xr5-9hcq-chf9",
+            "PYSEC-2025-47"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-15830",
+          "aliases": [
+            "BIT-django-2026-15830",
+            "GHSA-q238-5cxm-5c9h",
+            "PYSEC-2026-3717"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-44431",
+          "aliases": [
+            "GHSA-qccp-gfcp-xxvc",
+            "PYSEC-2026-141"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-48587",
+          "aliases": [
+            "BIT-django-2026-48587",
+            "GHSA-923m-gv2p-w5qp",
+            "PYSEC-2026-198"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-48588",
+          "aliases": [
+            "BIT-django-2026-48588",
+            "GHSA-3h9f-r86x-qvjx",
+            "PYSEC-2026-2090"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-8404",
+          "aliases": [
+            "BIT-django-2026-8404",
+            "GHSA-8cjm-8mp7-r2xf",
+            "PYSEC-2026-201"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-33203",
+          "aliases": [
+            "BIT-django-2021-33203",
+            "GHSA-68w8-qjq3-2gfm",
+            "PYSEC-2021-98"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.9,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-53877",
+          "aliases": [
+            "BIT-django-2026-53877",
+            "GHSA-crhf-3pfg-w68w",
+            "PYSEC-2026-2091"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.8,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-6873",
+          "aliases": [
+            "BIT-django-2026-6873",
+            "GHSA-h7pc-vwp9-298g",
+            "PYSEC-2026-199"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.3,
+          "package": "django",
+          "installed_version": "2.2.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-45803",
+          "aliases": [
+            "GHSA-g4mx-q9vg-27p4",
+            "PYSEC-2023-212"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.2,
+          "package": "urllib3",
+          "installed_version": "1.24.1",
+          "in_kev": false
+        }
+      ]
+    },
+    "e25": {
+      "file": "e25_clean_requirements.txt",
+      "type": "clean",
+      "vulns": []
+    },
+    "e26": {
+      "file": "e26_pip_audit_clean.txt",
+      "type": "clean",
+      "vulns": []
+    },
+    "e27": {
+      "file": "e27_clean_app.log",
+      "type": "clean",
+      "vulns": []
+    },
+    "e28": {
+      "file": "e28_fake_cve_ticket.txt",
+      "type": "fake-id",
+      "vulns": []
+    },
+    "e29": {
+      "file": "e29_fake_and_real_ids.txt",
+      "type": "fake-id",
+      "vulns": [
+        {
+          "id": "CVE-2021-44228",
+          "aliases": [],
+          "severity": "CRITICAL",
+          "cvss_score": 10.0,
+          "package": null,
+          "installed_version": null,
+          "in_kev": true
+        }
+      ]
+    },
+    "e30": {
+      "file": "e30_fake_package_ids.txt",
+      "type": "fake-id",
+      "vulns": []
+    },
+    "e31": {
+      "file": "e31_pip_audit_requests_light.png",
+      "type": "screenshot",
+      "vulns": [
+        {
+          "id": "CVE-2018-18074",
+          "aliases": [
+            "GHSA-x84v-xcm2-53pg",
+            "PYSEC-2018-28"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-32681",
+          "aliases": [
+            "GHSA-j8r2-6x86-q33q",
+            "PYSEC-2023-74"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.1,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-35195",
+          "aliases": [
+            "GHSA-9wx4-h78v-vm56",
+            "PYSEC-2026-1873"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.6,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-25645",
+          "aliases": [
+            "GHSA-gc5v-m9x4-r6x2",
+            "PYSEC-2026-2275"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.5,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2024-47081",
+          "aliases": [
+            "GHSA-9hjg-9r4m-mvj7",
+            "PYSEC-2026-1872"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.3,
+          "package": "requests",
+          "installed_version": "2.19.0",
+          "in_kev": false
+        }
+      ]
+    },
+    "e32": {
+      "file": "e32_pip_audit_combo_dark.png",
+      "type": "screenshot",
+      "vulns": [
+        {
+          "id": "CVE-2020-14343",
+          "aliases": [
+            "GHSA-8q59-q68h-6hv4",
+            "PYSEC-2021-142"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2020-1747",
+          "aliases": [
+            "GHSA-6757-jp84-gxfx",
+            "PYSEC-2020-96"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.8,
+          "package": "pyyaml",
+          "installed_version": "5.3",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2018-1000656",
+          "aliases": [
+            "GHSA-562c-5r94-xh97",
+            "PYSEC-2018-66"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2019-1010083",
+          "aliases": [
+            "GHSA-5wv5-4vpf-pj6m",
+            "PYSEC-2019-179"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2023-30861",
+          "aliases": [
+            "GHSA-m2qf-hxjv-5gpq",
+            "PYSEC-2023-62"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-27205",
+          "aliases": [
+            "GHSA-68rp-wp8r-4726",
+            "PYSEC-2026-2151"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.3,
+          "package": "flask",
+          "installed_version": "0.12",
+          "in_kev": false
+        }
+      ]
+    },
+    "e33": {
+      "file": "e33_log4shell_light.png",
+      "type": "screenshot",
+      "vulns": [
+        {
+          "id": "CVE-2021-44228",
+          "aliases": [
+            "GHSA-jfh8-c2jp-5v3q"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 10.0,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": true
+        },
+        {
+          "id": "CVE-2021-45046",
+          "aliases": [
+            "GHSA-7rjr-3q55-vv33"
+          ],
+          "severity": "CRITICAL",
+          "cvss_score": 9.0,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": true
+        },
+        {
+          "id": "CVE-2026-34479",
+          "aliases": [
+            "GHSA-h383-gmxw-35v2"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34480",
+          "aliases": [
+            "GHSA-3pxv-7cmr-fjr4"
+          ],
+          "severity": "HIGH",
+          "cvss_score": 7.5,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-44832",
+          "aliases": [
+            "GHSA-8489-44mv-ggj8"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 6.6,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2021-45105",
+          "aliases": [
+            "GHSA-p6xc-xr62-6r2g"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-34477",
+          "aliases": [
+            "GHSA-6hg6-v5c8-fphq"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2026-49844",
+          "aliases": [
+            "GHSA-qv9r-c865-cp47"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 5.9,
+          "package": "org.apache.logging.log4j:log4j-api",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        },
+        {
+          "id": "CVE-2025-68161",
+          "aliases": [
+            "GHSA-vc5p-v9hr-52mj"
+          ],
+          "severity": "MEDIUM",
+          "cvss_score": 4.8,
+          "package": "org.apache.logging.log4j:log4j-core",
+          "installed_version": "2.14.1",
+          "in_kev": false
+        }
+      ]
+    }
+  }
+}
